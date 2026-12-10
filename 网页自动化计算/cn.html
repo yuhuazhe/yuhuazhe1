@@ -152,6 +152,79 @@
     background: rgba(168, 198, 230, 0.55);
   }
 
+  /* 板块标题行：左边是小标题，右边可以放队伍标签 */
+  .block-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-bottom: 14px;
+  }
+
+  .block-head .block-title {
+    margin-bottom: 0;
+  }
+
+  /* 队伍标签：每个队伍一份独立数据，点一下切换、双击改名 */
+  .team-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+  }
+
+  .team-tab,
+  .team-add {
+    padding: 5px 13px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgba(216, 230, 244, 0.72);
+    background: rgba(168, 198, 230, 0.06);
+    border: 1px solid rgba(168, 198, 230, 0.18);
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .team-tab:hover {
+    background: rgba(168, 198, 230, 0.13);
+    color: #fff;
+  }
+
+  .team-tab.active {
+    color: #f2f8ff;
+    background: rgba(168, 198, 230, 0.18);
+    border-color: rgba(168, 198, 230, 0.5);
+  }
+
+  .team-add {
+    border-style: dashed;
+    color: rgba(178, 205, 232, 0.9);
+    background: transparent;
+  }
+
+  .team-add:hover {
+    background: rgba(168, 198, 230, 0.1);
+    color: #fff;
+  }
+
+  /* 双击改名时的输入框 */
+  .team-rename {
+    padding: 4px 10px;
+    width: 110px;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: #e8f1fa;
+    background: rgba(168, 198, 230, 0.12);
+    border: 1px solid rgba(168, 198, 230, 0.5);
+    border-radius: 999px;
+    outline: none;
+  }
+
   /* ===== 字段 ===== */
   .field-grid {
     display: grid;
@@ -213,6 +286,15 @@
     white-space: nowrap;
   }
 
+  /* 板块下方的补充说明（如双雷共鸣的 5 秒触发规则） */
+  .block-note {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    color: rgba(216, 230, 244, 0.5);
+  }
+
   /* 充能计算：吸收表（2 行 × 6 列）＋ 步进输入 */
   .energy-scroll {
     overflow-x: auto;
@@ -243,44 +325,83 @@
     white-space: nowrap;
   }
 
-  /* 产球记录：每个角色一个小节，前台/后台各一行 6 个输入 */
-  .energy-sub-title {
-    margin: 14px 0 6px;
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    color: #e6f0fb;
+  /* 产球记录：四个角色并排，每个角色一列（角色名在上，前台/后台各一行三格） */
+  .produce-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px 20px;
   }
 
-  .energy-sub-title:first-child {
-    margin-top: 0;
+  .produce-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  /* 列头：一号位…四号位 + 角色名称输入框（与下面一组三格同宽、左右对齐） */
+  .produce-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    margin-bottom: 2px;
+  }
+
+  .produce-slot {
+    flex: 0 0 40px;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: rgba(216, 230, 244, 0.6);
+    white-space: nowrap;
+  }
+
+  .produce-head input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 5px 8px;
+    font-family: inherit;
+    font-size: 13px;
+    text-align: center;
+    color: #e8f1fa;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(168, 198, 230, 0.25);
+    border-radius: 6px;
+  }
+
+  .produce-head input::placeholder {
+    color: rgba(220, 232, 244, 0.35);
+  }
+
+  .produce-head input:focus {
+    outline: none;
+    border-color: rgba(168, 198, 230, 0.55);
   }
 
   .energy-line {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px 14px;
-    margin-bottom: 8px;
+    gap: 8px;
+    min-width: 0;
   }
 
   .energy-line-label {
-    flex: 0 0 auto;
-    font-size: 13px;
-    letter-spacing: 0.03em;
-    color: rgba(216, 230, 244, 0.88);
+    flex: 0 0 40px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: rgba(216, 230, 244, 0.68);
     white-space: nowrap;
   }
 
-  /* 六个「标签 + 输入框」等分整行宽度 */
+  /* 三个「标签 + 输入框」等分整行宽度 */
   .energy-mini {
     display: inline-flex;
     flex: 1 1 0;
-    min-width: 96px;
+    min-width: 0;
     align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    letter-spacing: 0.03em;
+    gap: 5px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
     color: rgba(216, 230, 244, 0.88);
     white-space: nowrap;
   }
@@ -314,52 +435,6 @@
   .energy-mini input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
-  }
-
-  /* 队伍角色：四个名称输入框（只改产球记录的小节标题，不参与计算） */
-  .team-names {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-
-  .team-name {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
-
-  .team-name > span {
-    flex: 0 0 auto;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    color: rgba(216, 230, 244, 0.6);
-    white-space: nowrap;
-  }
-
-  .team-name input {
-    flex: 1 1 auto;
-    min-width: 0;
-    width: 100%;
-    padding: 5px 8px;
-    font-family: inherit;
-    font-size: 13px;
-    text-align: center;
-    color: #e8f1fa;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(168, 198, 230, 0.25);
-    border-radius: 6px;
-  }
-
-  .team-name input::placeholder {
-    color: rgba(220, 232, 244, 0.35);
-  }
-
-  .team-name input:focus {
-    outline: none;
-    border-color: rgba(168, 198, 230, 0.55);
   }
 
   /* − 数值 ＋ 的步进控件 */
@@ -436,8 +511,8 @@
   }
 
   /* 响应式：与 sdnjsq.html 的页头、字段保持一致 */
-  @media (max-width: 1100px) {
-    .team-names {
+  @media (max-width: 1520px) {
+    .produce-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -466,7 +541,7 @@
       text-indent: 0.14em;
     }
 
-    .team-names {
+    .produce-grid {
       grid-template-columns: minmax(0, 1fr);
     }
 
@@ -503,7 +578,11 @@
 
       <!-- 充能计算：元素微粒/晶体的吸收表 ＋ 队伍参数 -->
       <div class="block" id="energy-block">
-        <h3 class="block-title">充能计算</h3>
+        <div class="block-head">
+          <h3 class="block-title">充能计算</h3>
+          <!-- 队伍标签：点一下切换队伍，双击改名；「＋ 新增队伍」建一个全新的空队伍 -->
+          <div class="team-tabs" id="team-tabs"></div>
+        </div>
 
         <!-- 吸收表：两行（前台 / 后台）× 六列（同 / 异 / 无元素 的微粒 / 晶体） -->
         <div class="energy-scroll">
@@ -537,21 +616,22 @@
         </div>
       </div>
 
-      <!-- 产球记录：四个角色各一个小节（前台 / 后台 × 同 / 异 / 无 微 / 晶） -->
+      <!-- 产球记录：四个角色并排，每个角色一列（前台 / 后台 × 同微 / 异微 / 无微） -->
       <div class="block" id="energy-produce-block">
         <h3 class="block-title">产球记录</h3>
 
-        <!-- 队伍角色名：只用于下面四个小节的标题，算法不会读取这些名字 -->
-        <div class="team-names">
-          <label class="team-name"><span>一号位</span><input class="team-name-input" id="team-c1" data-slot="c1" type="text" value="桑多涅" placeholder="角色名称" aria-label="一号位角色名称" title="修改后，下方对应小节标题会同步变化"></label>
-          <label class="team-name"><span>二号位</span><input class="team-name-input" id="team-c2" data-slot="c2" type="text" value="奥黛塔" placeholder="角色名称" aria-label="二号位角色名称" title="修改后，下方对应小节标题会同步变化"></label>
-          <label class="team-name"><span>三号位</span><input class="team-name-input" id="team-c3" data-slot="c3" type="text" value="米提亚" placeholder="角色名称" aria-label="三号位角色名称" title="修改后，下方对应小节标题会同步变化"></label>
-          <label class="team-name"><span>四号位</span><input class="team-name-input" id="team-c4" data-slot="c4" type="text" value="七七" placeholder="角色名称" aria-label="四号位角色名称" title="修改后，下方对应小节标题会同步变化"></label>
-        </div>
+        <!-- 每个角色一列：上面是「一号位…四号位 + 角色名输入框」，下面两行（前台 / 后台）各三格，全部由脚本生成 -->
+        <div class="produce-grid" id="energy-produce-body"></div>
+      </div>
 
-        <div id="energy-produce-body">
-          <!-- 四个角色各一个小节（次标题跟着队友走），由脚本生成 -->
+      <!-- 双雷共鸣：触发雷元素相关反应后每 5 秒产 1 个雷元素微粒，按轴长时间算总数 -->
+      <div class="block" id="electro-block">
+        <h3 class="block-title">双雷共鸣</h3>
+        <div class="field-grid boxed">
+          <label class="field"><span class="label">轴长时间（秒）</span><input id="el-duration" type="number" min="0" step="1"></label>
+          <div class="field"><span class="label">产球数量</span><span class="value" id="el-count">—</span></div>
         </div>
+        <p class="block-note">双雷共鸣：触发雷元素相关反应时产生 1 个雷元素微粒，冷却 5 秒；按轴长时间每满 5 秒记 1 个（向下取整，默认轴内雷反应足够频繁）。</p>
       </div>
 
     </div>
@@ -566,12 +646,20 @@
          ============================================================ */
 
       var ENERGY_ROWS = ['前台吸收', '后台吸收'];
-      var ENERGY_PICK_LABELS = ['同微', '异微', '无微', '同晶', '异晶', '无晶'];
+      var ENERGY_PICK_LABELS = ['同微', '异微', '无微'];
 
-      // 产球记录的四个位置（顺序与页面里四个名称输入框一致）
-      var TEAM_SLOTS = ['c1', 'c2', 'c3', 'c4'];
+      // 产球记录里四个角色位（顺序与页面上四列角色名一致）
+      var CHAR_SLOTS = ['c1', 'c2', 'c3', 'c4'];
+      var CHAR_SLOT_LABELS = ['一号位', '二号位', '三号位', '四号位'];
 
-      var STORE_KEY = 'sandrone-cnjs-v1';
+      // 旧版单页存档：只在第一次升级时迁移进「队伍 1」
+      var LEGACY_KEY = 'sandrone-cnjs-v2';
+      // 队伍列表：每支队伍各存一份完整输入值，互不影响
+      var TEAMS_KEY = 'sandrone-cnjs-teams-v1';
+      var teams = [];
+      var activeTeamId = '';
+      var defaults = {};          // 各输入框的初始值（新建队伍时还原成「全新页面」用）
+
       var calcTimer = null;
       var restoring = false;
 
@@ -642,20 +730,27 @@
         }
       }
 
-      /* ---------- 产球记录：每个角色一个小节（前台/后台 × 同/异/无 微/晶） ---------- */
+      /* ---------- 产球记录：四个角色并排，每个角色一列（前台/后台 × 同微/异微/无微） ---------- */
       function buildEnergyProduce() {
         var body = document.getElementById('energy-produce-body');
         if (!body || body.querySelector('input')) return;
 
-        for (var i = 0; i < TEAM_SLOTS.length; i++) {
-          var slot = TEAM_SLOTS[i];
+        for (var i = 0; i < CHAR_SLOTS.length; i++) {
+          var slot = CHAR_SLOTS[i];
           var sn = slot.substring(1);
 
-          var title = document.createElement('h4');
-          title.className = 'energy-sub-title';
-          title.id = 'enp-title-' + sn;
-          title.textContent = '';          // 次标题在 calc() 里按名称输入框填
-          body.appendChild(title);
+          var col = document.createElement('div');
+          col.className = 'produce-col';
+
+          // 列头：位置标签 + 角色名输入框（只作标注，算法不读取这些名字）
+          var head = document.createElement('div');
+          head.className = 'produce-head';
+          head.innerHTML =
+            '<span class="produce-slot">' + CHAR_SLOT_LABELS[i] + '</span>' +
+            '<input class="team-name-input" id="team-' + slot + '" data-slot="' + slot +
+            '" type="text" value="" placeholder="角色名称" aria-label="' +
+            CHAR_SLOT_LABELS[i] + '角色名称">';
+          col.appendChild(head);
 
           for (var row = 0; row < 2; row++) {
             var line = document.createElement('div');
@@ -663,29 +758,21 @@
 
             var lab = document.createElement('span');
             lab.className = 'energy-line-label';
-            lab.textContent = row === 0 ? '【前台】' : '【后台】';
+            lab.textContent = row === 0 ? '前台' : '后台';
             line.appendChild(lab);
 
-            for (var col = 0; col < 6; col++) {
+            for (var c = 0; c < ENERGY_PICK_LABELS.length; c++) {
               var mini = document.createElement('label');
               mini.className = 'energy-mini';
-              mini.innerHTML = '<span>' + ENERGY_PICK_LABELS[col] + ':</span>' +
-                               '<input id="enp-' + sn + '-' + row + '-' + col +
+              mini.innerHTML = '<span>' + ENERGY_PICK_LABELS[c] + ':</span>' +
+                               '<input id="enp-' + sn + '-' + row + '-' + c +
                                '" type="number" value="0" step="1" min="0">';
               line.appendChild(mini);
             }
-            body.appendChild(line);
+            col.appendChild(line);
           }
-        }
-      }
 
-      // 小节标题跟着「队伍角色」的四个名称输入框刷新
-      function syncEnergyProduceTitles() {
-        for (var i = 0; i < TEAM_SLOTS.length; i++) {
-          var slot = TEAM_SLOTS[i];
-          var input = byId('team-' + slot);
-          var name = input ? String(input.value || '').trim() : '';
-          setText('enp-title-' + slot.substring(1), name || '未命名');
+          body.appendChild(col);
         }
       }
 
@@ -708,8 +795,26 @@
         setText('en-result', gain > 0 ? (minEr * 100).toFixed(1) + '%' : '—');
       }
 
+      /* ---------- 双雷共鸣：触发雷反应后每 5 秒 1 个雷元素微粒 ---------- */
+      var ELECTRO_ICD = 5;                                     // 双雷共鸣的 5 秒冷却
+
+      function calcElectro() {
+        var el = byId('el-duration');
+        var raw = el ? String(el.value).trim() : '';
+        var t = parseFloat(raw);
+
+        // 没填（或填的不是数字）时不显示结果，避免默认值被当成真实轴长
+        if (raw === '' || isNaN(t)) {
+          setText('el-count', '—');
+          return;
+        }
+
+        var count = Math.floor(Math.max(0, t) / ELECTRO_ICD);  // 每满 5 秒 1 个，向下取整
+        setText('el-count', count + ' 个');
+      }
+
       function calc() {
-        syncEnergyProduceTitles();
+        calcElectro();
         calcEnergy();
       }
 
@@ -722,40 +827,169 @@
         }, 40);
       }
 
-      /* ---------- 本地记忆：把填写内容存到浏览器里，刷新后保持 ---------- */
-      function saveState() {
-        if (restoring) return;
-
+      /* ---------- 队伍：新增 / 切换 / 改名 / 本地记忆 ---------- */
+      // 收集页面上所有输入框 -> { id: value }
+      function collectFields() {
         var fields = {};
         var els = content.querySelectorAll('input:not([type="checkbox"])[id], select[id]');
         for (var i = 0; i < els.length; i++) fields[els[i].id] = els[i].value;
+        return fields;
+      }
 
+      // 记录页面初始值：新建队伍时，没有数据的输入框就还原成这个值（全新页面）
+      function captureDefaults() {
+        defaults = collectFields();
+      }
+
+      function findTeam(id) {
+        for (var i = 0; i < teams.length; i++) if (teams[i].id === id) return teams[i];
+        return null;
+      }
+
+      function saveTeams() {
         try {
-          localStorage.setItem(STORE_KEY, JSON.stringify({ fields: fields }));
+          localStorage.setItem(TEAMS_KEY, JSON.stringify({ activeId: activeTeamId, teams: teams }));
         } catch (e) {
-          /* 浏览器禁用本地存储时静默跳过，功能不受影响 */
+          /* 浏览器禁用本地存储或存满时静默跳过，功能不受影响 */
         }
       }
 
-      function loadState() {
-        var data = {};
+      function loadTeams() {
+        var data = null;
         try {
-          data = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {};
+          data = JSON.parse(localStorage.getItem(TEAMS_KEY) || 'null');
         } catch (e) {
-          data = {};
+          data = null;
         }
 
-        restoring = true;
-
-        if (data.fields && typeof data.fields === 'object') {
-          for (var id in data.fields) {
-            if (!Object.prototype.hasOwnProperty.call(data.fields, id)) continue;
-            var el = byId(id);
-            if (el) el.value = data.fields[id];
+        if (data && data.teams && data.teams.length) {
+          teams = [];
+          for (var i = 0; i < data.teams.length; i++) {
+            var t = data.teams[i] || {};
+            teams.push({
+              id: String(t.id || ('t' + (i + 1))),
+              name: String(t.name || ('队伍 ' + (i + 1))).trim() || ('队伍 ' + (i + 1)),
+              fields: (t.fields && typeof t.fields === 'object') ? t.fields : {}
+            });
           }
+          activeTeamId = findTeam(data.activeId) ? data.activeId : teams[0].id;
+        } else {
+          // 第一次用：把旧版单页存档搬进「队伍 1」，没有存档就建一个空队伍
+          var legacy = {};
+          try {
+            legacy = (JSON.parse(localStorage.getItem(LEGACY_KEY) || '{}') || {}).fields || {};
+          } catch (e) {
+            legacy = {};
+          }
+          teams = [{ id: 't1', name: '队伍 1', fields: legacy || {} }];
+          activeTeamId = 't1';
+          saveTeams();
+        }
+      }
+
+      // 把某支队伍的数据填进页面（没有的字段用页面初始值 —— 新建队伍就是「全新页面」）
+      function applyTeam(team) {
+        restoring = true;
+        var els = content.querySelectorAll('input:not([type="checkbox"])[id], select[id]');
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i];
+          var v = (team.fields && Object.prototype.hasOwnProperty.call(team.fields, el.id))
+            ? team.fields[el.id]
+            : defaults[el.id];
+          el.value = (v === undefined || v === null) ? '' : v;
+        }
+        restoring = false;
+        calc();
+      }
+
+      // 任何输入变化都把当前队伍的数据存下来
+      function saveState() {
+        if (restoring) return;
+        var team = findTeam(activeTeamId);
+        if (!team) return;
+        team.fields = collectFields();
+        saveTeams();
+      }
+
+      function switchTeam(id) {
+        if (!id || id === activeTeamId) return;
+        var team = findTeam(id);
+        if (!team) return;
+        saveState();                       // 先把当前队伍的数据存好
+        activeTeamId = id;
+        applyTeam(team);
+        saveTeams();
+        renderTeamTabs();
+      }
+
+      // 新建队伍：空白数据（全新页面），建完直接进入改名状态
+      function addTeam() {
+        saveState();
+        var id = 't' + Date.now();
+        teams.push({ id: id, name: '队伍 ' + (teams.length + 1), fields: {} });
+        activeTeamId = id;
+        applyTeam(findTeam(id));
+        saveTeams();
+        renderTeamTabs();
+        startRename(id);
+      }
+
+      function renderTeamTabs() {
+        var box = byId('team-tabs');
+        if (!box) return;
+        box.innerHTML = '';
+
+        for (var i = 0; i < teams.length; i++) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'team-tab' + (teams[i].id === activeTeamId ? ' active' : '');
+          btn.setAttribute('data-team', teams[i].id);
+          btn.setAttribute('title', '点击切换队伍，双击改名');
+          btn.textContent = teams[i].name;
+          box.appendChild(btn);
         }
 
-        restoring = false;
+        var add = document.createElement('button');
+        add.type = 'button';
+        add.className = 'team-add';
+        add.id = 'team-add';
+        add.textContent = '＋ 新增队伍';
+        box.appendChild(add);
+      }
+
+      // 双击标签改名：Enter 或失焦保存，Esc 取消
+      function startRename(id) {
+        var box = byId('team-tabs');
+        var team = findTeam(id);
+        var btn = box ? box.querySelector('.team-tab[data-team="' + id + '"]') : null;
+        if (!team || !btn) return;
+
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'team-rename';
+        input.value = team.name;
+        input.maxLength = 12;
+        btn.parentNode.replaceChild(input, btn);
+        input.focus();
+        input.select();
+
+        var done = false;
+        function finish(save) {
+          if (done) return;
+          done = true;
+          var name = String(input.value || '').trim();
+          if (save && name) {
+            team.name = name;
+            saveTeams();
+          }
+          renderTeamTabs();
+        }
+
+        input.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); finish(true); }
+          else if (ev.key === 'Escape') { ev.preventDefault(); finish(false); }
+        });
+        input.addEventListener('blur', function () { finish(true); });
       }
 
       /* ---------- 事件 ---------- */
@@ -764,11 +998,6 @@
         if (!el || !el.tagName) return;
         if (el.tagName !== 'INPUT' && el.tagName !== 'SELECT') return;
 
-        // 改队伍角色名：先同步小节标题
-        if (el.classList && el.classList.contains('team-name-input')) {
-          syncEnergyProduceTitles();
-        }
-
         scheduleCalc();
         saveState();
       }
@@ -776,6 +1005,28 @@
       /* ---------- 初始化 ---------- */
       buildEnergyGrid();
       buildEnergyProduce();
+
+      // 队伍标签：点一下切换队伍，双击改名，「＋ 新增队伍」新建空队伍
+      var tabsBox = byId('team-tabs');
+      if (tabsBox) {
+        tabsBox.addEventListener('click', function (ev) {
+          var t = ev.target;
+          if (!t) return;
+          if (t.id === 'team-add') { addTeam(); return; }
+          var tab = t.closest ? t.closest('.team-tab') : null;
+          if (tab) switchTeam(tab.getAttribute('data-team'));
+        });
+
+        tabsBox.addEventListener('dblclick', function (ev) {
+          var tab = ev.target && ev.target.closest ? ev.target.closest('.team-tab') : null;
+          if (tab) startRename(tab.getAttribute('data-team'));
+        });
+      }
+
+      captureDefaults();                 // 记下页面初始值，新建队伍时用来还原
+      loadTeams();                       // 读回所有队伍（第一次用会把旧版存档迁进「队伍 1」）
+      renderTeamTabs();
+      applyTeam(findTeam(activeTeamId) || { fields: {} });
 
       // − / ＋ 按钮
       var stepBtns = document.querySelectorAll('.stepper button[data-step]');
@@ -794,10 +1045,7 @@
 
       // 计算充能按钮
       var enRun = document.getElementById('en-run');
-      if (enRun) enRun.addEventListener('click', calcEnergy);
-
-      loadState();
-      calc();
+      if (enRun) enRun.addEventListener('click', calc);
 
       if (content) {
         content.addEventListener('input', onContentEdit);
