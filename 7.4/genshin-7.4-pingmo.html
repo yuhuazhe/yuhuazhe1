@@ -361,6 +361,24 @@
     .jump{display:none}
     .skill,.passive,.const,.mat-panel{break-inside:avoid}
   }
+  .ai-box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surface)}
+  .ai-badge{display:inline-block;margin-bottom:9px;padding:2px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10.5px;font-weight:650;letter-spacing:.04em;line-height:1.7}
+  .ai-intro{margin:0 0 12px;color:var(--body);font-size:13.5px;line-height:1.9}
+  .ai-points{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-points li{margin:4px 0}
+  .ai-points strong{color:var(--ink)}
+  .ai-changes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-changes h3{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.5}
+  .ai-changes ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-changes li{margin:4px 0}
+  .ai-disclaimer{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--faint);font-size:11.5px;line-height:1.7}
+  @media (max-width:640px){.ai-box{padding:14px}}
+  .ai-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-block h3{margin:0 0 6px;font-size:14.5px;font-weight:650;line-height:1.5}
+  .ai-block p{margin:0 0 7px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block p:last-child{margin-bottom:0}
+  .ai-block ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block li{margin:4px 0}
 </style>
 </head>
 <body class="hydro">
@@ -389,6 +407,7 @@
       <a href="#skills">技能</a>
       <a href="#passives">天赋</a>
       <a href="#consts">命座</a>
+      <a href="#ai">解析</a>
       </div>
     <div class="theme-switch" role="group" aria-label="背景颜色">
       <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
@@ -517,7 +536,18 @@
   <p>队伍中的角色获得涤尘后的3秒内，暴击伤害提升100%。施放元素爆发琴心三叠后的8秒内，萍末会获得水元素附魔，且普通攻击对敌人造成的伤害提升，提升值相当于萍末攻击力的360%。萍末进行普通攻击对敌人造成7次伤害后，会移除该效果。</p></div></div>
     </section>
 
-    </main>
+  <section class="block" id="ai">
+  <h2><span class="num">05</span> AI 深度解析 <small>AI 生成</small></h2>
+  <div class="ai-box">
+    <span class="ai-badge">AI 生成内容</span>
+    <p class="ai-intro">萍末是攻击力收益的水系长柄后台副 C / 增伤辅助。她的强度主要来自外景领域的持续增伤、元虚显化与 A4 的全队元素伤害加成，而不是单次爆发。</p>
+    <div class="ai-block"><h3>机制解析</h3><p>E 会展开跟随当前场上角色移动的外景，持续 20 秒，并每 3.2 秒在敌人附近生成元虚。场上角色普攻/重击/下落攻击命中时，元虚显化为池中荷（3 秒 CD）；队伍角色战技/爆发命中时，显化为山中亭（4 秒 CD）。每次显化都会附着水元素，并让萍末获得 1 层涤尘。</p><p>Q 不创造新的外景，但会把已有外景升级为外景缘觉并刷新持续时间，额外生成树下琴，并让显化改为水元素范围伤害。A4 在 6 秒内显化三种景色后，为附近全队提供元素伤害加成：每 100 点攻击力 1.6%，最多 40%。</p></div><div class="ai-block"><h3>玩法循环</h3><p>推荐先 E 后 Q，确保 Q 能吃到外景升级；随后让站场角色保持普攻/重击，后台角色用战技/爆发触发山中亭。三种景色都出现后，A4 的全队增伤才能稳定维持。</p></div><div class="ai-block"><h3>配装建议</h3><ul><li>武器：优先新五星长柄（674 基础攻击 / 22.1% 暴击率），其次考虑充能向长柄或队伍增益型长柄。</li><li>圣遗物：4 件「遥天奉翠华引」最贴合启玄/璃月辅助定位；也可用 4 件「昔日宗室之仪」或 2+2 攻击/充能过渡。</li><li>主词条：充能或攻击沙、水伤杯、暴击/暴伤头；副词条优先充能、攻击百分比与双暴。</li></ul></div><div class="ai-block"><h3>配队思路</h3><p>适合璃月核心或普攻体系，例如胡桃 + 夜兰 + 钟离，或宵宫、流浪者等依赖普攻的角色。A1 需要璃月角色，尽量凑 2 名璃月以缩短元虚循环；队伍中最好有人能频繁触发普攻与战技/爆发两种显化。</p></div><div class="ai-block"><h3>命座与培养</h3><ul><li>0 命即可用，优先保证 Q 的充能循环与攻击力面板。</li><li>1 命提高涤尘上限并提供攻击力叠加；2 命强化小合仪；4 命提供减防；6 命为全队暴伤与水附魔。</li><li>资源有限时，先武器/充能，再考虑 1、2 命；6 命属于高配玩法。</li></ul></div>
+    
+    <p class="ai-disclaimer">以上解析、配装与改动总结由 AI 生成，包含主观判断，非官方文案；具体数值与机制以正式服为准。</p>
+  
+  </div>
+</section>
+  </main>
 
   </div>
 <script>

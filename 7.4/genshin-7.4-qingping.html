@@ -345,6 +345,24 @@
     .jump{display:none}
     .skill,.passive,.const,.mat-panel{break-inside:avoid}
   }
+  .ai-box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surface)}
+  .ai-badge{display:inline-block;margin-bottom:9px;padding:2px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10.5px;font-weight:650;letter-spacing:.04em;line-height:1.7}
+  .ai-intro{margin:0 0 12px;color:var(--body);font-size:13.5px;line-height:1.9}
+  .ai-points{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-points li{margin:4px 0}
+  .ai-points strong{color:var(--ink)}
+  .ai-changes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-changes h3{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.5}
+  .ai-changes ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-changes li{margin:4px 0}
+  .ai-disclaimer{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--faint);font-size:11.5px;line-height:1.7}
+  @media (max-width:640px){.ai-box{padding:14px}}
+  .ai-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-block h3{margin:0 0 6px;font-size:14.5px;font-weight:650;line-height:1.5}
+  .ai-block p{margin:0 0 7px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block p:last-child{margin-bottom:0}
+  .ai-block ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block li{margin:4px 0}
 </style>
 </head>
 <body class="cryo">
@@ -373,6 +391,7 @@
       <a href="#skills">技能</a>
       <a href="#passives">天赋</a>
       <a href="#consts">命座</a>
+      <a href="#ai">解析</a>
     </div>
     <div class="theme-switch" role="group" aria-label="背景颜色">
       <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
@@ -500,6 +519,17 @@
   <div class="const-head"><span class="cnum">C6</span><h3>虚实</h3></div>
   <p>突破天赋知几获得强化：所有增益效果改为原本的150%。<br>需要解锁突破天赋「知几」。</p></div></div>
     </section>
+<section class="block" id="ai">
+  <h2><span class="num">05</span> AI 深度解析 <small>AI 生成</small></h2>
+  <div class="ai-box">
+    <span class="ai-badge">AI 生成内容</span>
+    <p class="ai-intro">青枰是冰系法器后台副 C，核心输出来自楸枰棋盘与白子落子。她的伤害曲线偏持续，适合在后台稳定提供冰伤与充能支持。</p>
+    <div class="ai-block"><h3>机制解析</h3><p>E 在地面布置楸枰，持续 15 秒；白子按场上 1.5 秒 / 后台 1.0 秒的间隔落下并触发提子伤害，黑子相关数值会强化棋盘输出。Q 造成冰伤，并在楸枰存在时额外落下 4 枚白子。A1 在每次落子时随机获得伤害 +4%、暴击率 +4% 或充能 +4%，各至多 4 层。</p><p>四命后落子还能回复 5 点元素能量（每 6 秒一次），让她的循环更顺；六命会把 A1 的增益提升到原本的 150%。</p></div><div class="ai-block"><h3>玩法循环</h3><p>起手 E 后接 Q 可以快速堆叠白子与 A1 层数；之后切后台让棋盘持续输出。需要她站场时，优先在 E/Q 后打一套普攻或重击，但不要为了输出牺牲主 C 的站场时间。</p></div><div class="ai-block"><h3>配装建议</h3><ul><li>武器：优先双暴/攻击型法器，如「流浪乐章」「匣里日月」「四风原典」；充能压力大时可用「西风秘典」。</li><li>圣遗物：4 件「肇史之遗」适合冰元素/星烁体系；4 件「冰风迷途的勇士」适合冻结队；也可 2 冰 + 2 攻击过渡。</li><li>主词条：攻击或充能沙、冰伤杯、暴击/暴伤头；副词条双暴、攻击、充能。</li></ul></div><div class="ai-block"><h3>配队思路</h3><p>适合冻结、冰伤或星烁体系，与萍末的水附着、夜兰/行秋的后台水、枫原万叶的聚怪都有不错的配合。四命后回能更稳，可以降低充能词条压力。</p></div><div class="ai-block"><h3>命座与培养</h3><ul><li>0 命即可作为后台冰副 C；1 命延长棋盘并额外落子，是最关键的命座。</li><li>2 命提高提子伤害；4 命回能；6 命强化 A1。</li><li>四星角色优先保证 E/Q 等级与暴击率，再考虑命座。</li></ul></div>
+    
+    <p class="ai-disclaimer">以上解析、配装与改动总结由 AI 生成，包含主观判断，非官方文案；具体数值与机制以正式服为准。</p>
+  
+  </div>
+</section>
   </main>
 
   </div>

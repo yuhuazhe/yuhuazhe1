@@ -361,6 +361,24 @@
     .jump{display:none}
     .skill,.passive,.const,.mat-panel{break-inside:avoid}
   }
+  .ai-box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surface)}
+  .ai-badge{display:inline-block;margin-bottom:9px;padding:2px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10.5px;font-weight:650;letter-spacing:.04em;line-height:1.7}
+  .ai-intro{margin:0 0 12px;color:var(--body);font-size:13.5px;line-height:1.9}
+  .ai-points{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-points li{margin:4px 0}
+  .ai-points strong{color:var(--ink)}
+  .ai-changes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-changes h3{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.5}
+  .ai-changes ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-changes li{margin:4px 0}
+  .ai-disclaimer{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--faint);font-size:11.5px;line-height:1.7}
+  @media (max-width:640px){.ai-box{padding:14px}}
+  .ai-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-block h3{margin:0 0 6px;font-size:14.5px;font-weight:650;line-height:1.5}
+  .ai-block p{margin:0 0 7px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block p:last-child{margin-bottom:0}
+  .ai-block ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -392,6 +410,7 @@
       <a href="#skills">技能</a>
       <a href="#passives">天赋</a>
       <a href="#consts">命座</a>
+      <a href="#ai">解析</a>
     </div>
     <div class="theme-switch" role="group" aria-label="背景颜色">
       <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
@@ -500,6 +519,17 @@
   <p>施放元素战技山泽麟迹后30秒内的第一次霜华矢，无需蓄力即可施放。<br>小合仪：上述第一次霜华矢及其触发的霜华绽放的暴击伤害提升60%。</p>
 </div></div>
     </section>
+<section class="block" id="ai">
+  <h2><span class="num">05</span> AI 深度解析 <small>AI 生成</small></h2>
+  <div class="ai-box">
+    <span class="ai-badge">AI 生成内容</span>
+    <p class="ai-intro">甘雨是冰系弓远程主 C / 副 C，依靠二段蓄力霜华矢与霜华绽放输出，Q 提供大范围冰伤。她的远程 AoE 和冰覆盖很强，但蓄力容易被干扰。</p>
+    <div class="ai-block"><h3>机制解析</h3><p>二段蓄力射出霜华矢，命中后触发霜华绽放；E 留下冰莲嘲讽并产生元素微粒，Q 生成降众天华领域持续落冰。A1 让霜华矢/霜华绽放获得暴击率加成，A4 提供领域冰伤增益。新版本 E 的冰灵珠会根据队伍冰元素角色数量改变冰棱形态与伤害。</p></div><div class="ai-block"><h3>玩法循环</h3><p>常见打法是 E 放冰莲后蓄力输出，Q 在循环中覆盖领域；冻结队可配合水角色控制，融化队则要保证火附着与蓄力命中。蓄力期间注意护盾/抗打断。</p></div><div class="ai-block"><h3>配装建议</h3><ul><li>武器：阿莫斯之弓、试作澹月、破魔之弓；充能队也可考虑西风猎弓。</li><li>圣遗物：4 件「流浪大地的乐团」或 4 件「冰风迷途的勇士」；融化队可用 4 件「饰金之梦」等精通套。</li><li>主词条：攻击或精通沙、冰伤杯、暴击/暴伤头；副词条双暴、攻击、精通、充能。</li></ul></div><div class="ai-block"><h3>配队思路</h3><p>冻结队：甘雨 + 莫娜/珊瑚宫心海 + 枫原万叶 + 申鹤/罗莎莉亚；融化队：甘雨 + 香菱 + 班尼特 + 钟离。新版本启玄/璃月 角色也能进入阵容。</p></div><div class="ai-block"><h3>命座与培养</h3><ul><li>1 命降低敌人冰抗并回能，是关键命座；4 命提高 Q 领域辅助能力；6 命让首次霜华矢免蓄力并提高暴伤。</li><li>优先保证蓄力暴击与充能，0 命即可玩。</li><li>手机端/低配环境更依赖护盾与抗打断。</li></ul></div>
+    <div class="ai-changes"><h3>本次改动与旧版主要差异</h3><ul><li>E 的冰灵珠新增队伍冰元素数量联动：单冰时降下巨大冰棱，至少两名冰元素角色时冰棱伤害逐步提升。</li><li>A4 的冰伤加成由当前场上角色扩展为全队，并额外使启玄角色获得元素伤害加成。</li><li>新增「启玄·晓角」：E 次数 +1；单冰时霜华绽放提升至 300%，双冰时「玄霜章典」可追加一次 200% 霜华绽放；大合仪提供 40% 暴伤。</li><li>C1 强化减冰抗与领域伤害；C4 提供「策明」攻击力 +50% 并提高玄霜章典层数；C6 首次霜华矢免蓄力并提高暴伤。</li></ul></div>
+    <p class="ai-disclaimer">以上解析、配装与改动总结由 AI 生成，包含主观判断，非官方文案；具体数值与机制以正式服为准。</p>
+  
+  </div>
+</section>
   </main>
 
 </div>

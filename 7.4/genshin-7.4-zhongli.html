@@ -361,6 +361,24 @@
     .jump{display:none}
     .skill,.passive,.const,.mat-panel{break-inside:avoid}
   }
+  .ai-box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surface)}
+  .ai-badge{display:inline-block;margin-bottom:9px;padding:2px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10.5px;font-weight:650;letter-spacing:.04em;line-height:1.7}
+  .ai-intro{margin:0 0 12px;color:var(--body);font-size:13.5px;line-height:1.9}
+  .ai-points{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-points li{margin:4px 0}
+  .ai-points strong{color:var(--ink)}
+  .ai-changes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-changes h3{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.5}
+  .ai-changes ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-changes li{margin:4px 0}
+  .ai-disclaimer{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--faint);font-size:11.5px;line-height:1.7}
+  @media (max-width:640px){.ai-box{padding:14px}}
+  .ai-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-block h3{margin:0 0 6px;font-size:14.5px;font-weight:650;line-height:1.5}
+  .ai-block p{margin:0 0 7px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block p:last-child{margin-bottom:0}
+  .ai-block ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -392,6 +410,7 @@
       <a href="#skills">技能</a>
       <a href="#passives">天赋</a>
       <a href="#consts">命座</a>
+      <a href="#ai">解析</a>
     </div>
     <div class="theme-switch" role="group" aria-label="背景颜色">
       <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
@@ -500,6 +519,17 @@
   <p>玉璋护盾受到伤害时，将为当前角色恢复生命值，回复量为伤害的40%。<br>单次回复量不超过当前角色最大生命值的8%。<br>小合仪：岩脊进行共鸣时，处于千岩同心效果影响下的角色将获得天遒煌煌：下次命中敌人时，将消耗该效果，召唤一柄岩枪砸下，造成相当于钟离生命值59%的岩元素范围伤害。每3.8秒至多获得一次该效果。</p>
 </div></div>
     </section>
+<section class="block" id="ai">
+  <h2><span class="num">05</span> AI 深度解析 <small>AI 生成</small></h2>
+  <div class="ai-box">
+    <span class="ai-badge">AI 生成内容</span>
+    <p class="ai-intro">钟离是岩系长柄盾辅 / 副 C，E 提供玉璋护盾与岩脊，Q 天星负责石化与爆发。他的护盾、抗打断和减抗能力非常稳，但纯输出与充能并非强项。</p>
+    <div class="ai-block"><h3>机制解析</h3><p>E 点按生成岩脊，长按生成玉璋护盾并消耗岩元素；护盾提供抗打断与全元素/物理减抗。Q 造成范围岩伤并石化敌人。A4 让护盾下的角色获得增益，新「启玄·天极」让岩脊生成衍形、千岩同心与天极共鸣。</p></div><div class="ai-block"><h3>玩法循环</h3><p>长按 E 开盾，Q 控制/爆发，岩脊用于共鸣与充能；保持护盾覆盖是核心。生命值同时提高护盾量与天极共鸣伤害。</p></div><div class="ai-block"><h3>配装建议</h3><ul><li>武器：黑缨枪、西风长枪、护摩之杖；优先生命/充能。</li><li>圣遗物：4 件「千岩牢固」最通用；也可 4 件「悠古的磐岩」或 2+2 生命。</li><li>主词条：生命沙、生命杯、生命头；副词条生命、充能、双暴（副 C）。</li></ul></div><div class="ai-block"><h3>配队思路</h3><p>泛用护盾位，适合胡桃、魈、甘雨等需要抗打断的主 C；新版本可进入启玄/璃月 核心队，利用天极共鸣与减抗。</p></div><div class="ai-block"><h3>命座与培养</h3><ul><li>1 命双岩脊；2 命强化天星并提高生命值；4 命强化天极共鸣；6 命在护盾下提供额外伤害与岩枪。</li><li>0 命即可用，优先保证护盾与充能。</li><li>纯盾辅优先生命值，副 C 玩法则需要双暴与岩伤。</li></ul></div>
+    <div class="ai-changes"><h3>本次改动与旧版主要差异</h3><ul><li>新增「启玄·天极」：岩脊可生成「岩脊·衍形」，提供「千岩同心」并触发「天极共鸣」；大合仪提高护盾强效。</li><li>E 的岩脊可同时存在 2 个，元素战技可使用次数 +1。</li><li>C2 强化天星：范围 +20%、石化 +2 秒、伤害 +200%，并提高生命值。</li><li>命座继续强化天极共鸣、玉璋护盾伤害与「天遒煌煌」岩枪。</li></ul></div>
+    <p class="ai-disclaimer">以上解析、配装与改动总结由 AI 生成，包含主观判断，非官方文案；具体数值与机制以正式服为准。</p>
+  
+  </div>
+</section>
   </main>
 
 </div>

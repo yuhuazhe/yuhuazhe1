@@ -361,6 +361,24 @@
     .jump{display:none}
     .skill,.passive,.const,.mat-panel{break-inside:avoid}
   }
+  .ai-box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surface)}
+  .ai-badge{display:inline-block;margin-bottom:9px;padding:2px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10.5px;font-weight:650;letter-spacing:.04em;line-height:1.7}
+  .ai-intro{margin:0 0 12px;color:var(--body);font-size:13.5px;line-height:1.9}
+  .ai-points{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-points li{margin:4px 0}
+  .ai-points strong{color:var(--ink)}
+  .ai-changes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-changes h3{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.5}
+  .ai-changes ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-changes li{margin:4px 0}
+  .ai-disclaimer{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--faint);font-size:11.5px;line-height:1.7}
+  @media (max-width:640px){.ai-box{padding:14px}}
+  .ai-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-block h3{margin:0 0 6px;font-size:14.5px;font-weight:650;line-height:1.5}
+  .ai-block p{margin:0 0 7px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block p:last-child{margin-bottom:0}
+  .ai-block ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -392,6 +410,7 @@
       <a href="#skills">技能</a>
       <a href="#passives">天赋</a>
       <a href="#consts">命座</a>
+      <a href="#ai">解析</a>
     </div>
     <div class="theme-switch" role="group" aria-label="背景颜色">
       <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
@@ -500,6 +519,17 @@
   <p>施放元素战技仰灵威召将役咒后，依据点按/长按，队伍中附近的所有角色分别获得持续10/15秒的「（test）效果」：无论是否持有「冰翎」，进行普通攻击与重击时，都能触发「冰翎」的效果，且不会减少「冰翎」的生效次数。<br>小合仪：触发「冰翎」的效果时，还会使本次攻击的暴击伤害提升70%。</p>
 </div></div>
     </section>
+<section class="block" id="ai">
+  <h2><span class="num">05</span> AI 深度解析 <small>AI 生成</small></h2>
+  <div class="ai-box">
+    <span class="ai-badge">AI 生成内容</span>
+    <p class="ai-intro">申鹤是冰系长柄辅助 / 副 C，核心是 E 的「冰翎」为队友冰伤提供次数型增伤，Q 领域提供减抗与持续冰伤。她对冰队的增伤很直接，但冰翎次数、攻击力与充能都会影响体验。</p>
+    <div class="ai-block"><h3>机制解析</h3><p>E 点按/长按产生不同持续时间的冰翎，队友造成冰伤时消耗次数并获得增伤；Q 生成领域，降低敌人冰抗并持续造成冰伤。A1 让 E 后全队获得伤害加成，A4 提高领域冰伤。新「启玄·符言」让启玄角色的水伤也能消耗冰翎。</p></div><div class="ai-block"><h3>玩法循环</h3><p>E 后切冰 C 输出，Q 尽量覆盖主 C 爆发窗口；申鹤需要堆攻击力来提高冰翎增伤，同时保证充能。冰翎次数有限，尽量让主 C 的高倍率技能吃到。</p></div><div class="ai-block"><h3>配装建议</h3><ul><li>武器：息灾、和璞鸢、西风长枪、试作星镰；优先攻击/充能。</li><li>圣遗物：4 件「昔日宗室之仪」或 2+2 攻击；也可以 4 件「绝缘之旗印」补充充能。</li><li>主词条：攻击/充能沙、攻击杯、攻击头；副词条攻击、充能、双暴（若打副 C）。</li></ul></div><div class="ai-block"><h3>配队思路</h3><p>适合神里绫华、甘雨、莱欧斯利等冰 C；常见冻结队：绫华 + 申鹤 + 枫原万叶 + 珊瑚宫心海。新版本启玄/璃月 体系可进一步扩展。</p></div><div class="ai-block"><h3>命座与培养</h3><ul><li>1 命增加 E 次数与冰翎次数；2 命延长 Q 领域并提高冰伤暴伤；4 命强化 A1；6 命围绕霜霄诀提高爆发。</li><li>0 命即可用，优先保证攻击力与充能。</li><li>四星武器西风长枪可以缓解全队充能。</li></ul></div>
+    <div class="ai-changes"><h3>本次改动与旧版主要差异</h3><ul><li>A1 的点按/长按增益统一为全伤害 +15%，不再分别只覆盖元素战技/爆发或普攻/重击/下落。</li><li>新增「启玄·符言」：启玄角色造成水伤时也能消耗冰翎；大合仪提供 30% 攻击力。</li><li>C1 增加 E 次数并提高冰翎次数；C2 延长 Q 领域并提高冰伤暴伤；C4 将 A1 增益强化至 60%；C6 围绕「霜霄诀」提高爆发，并新增冰翎不消耗次数的窗口。</li></ul></div>
+    <p class="ai-disclaimer">以上解析、配装与改动总结由 AI 生成，包含主观判断，非官方文案；具体数值与机制以正式服为准。</p>
+  
+  </div>
+</section>
   </main>
 
 </div>

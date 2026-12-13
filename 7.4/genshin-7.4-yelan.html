@@ -361,6 +361,24 @@
     .jump{display:none}
     .skill,.passive,.const,.mat-panel{break-inside:avoid}
   }
+  .ai-box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surface)}
+  .ai-badge{display:inline-block;margin-bottom:9px;padding:2px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10.5px;font-weight:650;letter-spacing:.04em;line-height:1.7}
+  .ai-intro{margin:0 0 12px;color:var(--body);font-size:13.5px;line-height:1.9}
+  .ai-points{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-points li{margin:4px 0}
+  .ai-points strong{color:var(--ink)}
+  .ai-changes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-changes h3{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.5}
+  .ai-changes ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-changes li{margin:4px 0}
+  .ai-disclaimer{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--faint);font-size:11.5px;line-height:1.7}
+  @media (max-width:640px){.ai-box{padding:14px}}
+  .ai-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-block h3{margin:0 0 6px;font-size:14.5px;font-weight:650;line-height:1.5}
+  .ai-block p{margin:0 0 7px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block p:last-child{margin-bottom:0}
+  .ai-block ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -392,6 +410,7 @@
       <a href="#skills">技能</a>
       <a href="#passives">天赋</a>
       <a href="#consts">命座</a>
+      <a href="#ai">解析</a>
     </div>
     <div class="theme-switch" role="group" aria-label="背景颜色">
       <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
@@ -500,6 +519,17 @@
   <p>施放渊图玲珑骰后，夜兰将进入「运筹帷幄」状态：<br>夜兰的普通攻击将转为发射特殊的「破局矢」。这种箭矢具有与破局矢近似的特性，造成的伤害视为重击伤害，能造成破局矢156%的伤害。<br><br>「运筹帷幄」状态至多持续20秒，将在夜兰发射5枚箭矢后移除。<br>小合仪：「破局矢」与「玲珑破局矢」的暴击伤害提升100%。</p>
 </div></div>
     </section>
+<section class="block" id="ai">
+  <h2><span class="num">05</span> AI 深度解析 <small>AI 生成</small></h2>
+  <div class="ai-box">
+    <span class="ai-badge">AI 生成内容</span>
+    <p class="ai-intro">夜兰是生命值模型的水系弓后台副 C / 增伤辅助。E 负责标记与破局矢，Q 提供协同攻击，A4 随站场时间提高增伤。她的后台输出与机动性都很好。</p>
+    <div class="ai-block"><h3>机制解析</h3><p>E 标记敌人并造成水伤，退出后破局矢可基于生命值上限造成范围水伤；Q 召唤玄掷玲珑进行协同攻击。A4 让场上角色逐渐获得增伤，新版本对后台角色也能生效。新「启玄·掷玉」让 Q 协同攻击可以消耗破局，发射玲珑破局矢。</p></div><div class="ai-block"><h3>玩法循环</h3><p>常见循环是 E 标记 → Q 开启协同 → 切主 C 输出；破局矢可在需要补伤害或触发特效时使用。充能不足时优先堆充能，生命值同时影响输出与辅助能力。</p></div><div class="ai-block"><h3>配装建议</h3><ul><li>武器：若水、终末嗟叹之诗、西风猎弓、祭礼弓；优先双暴/充能。</li><li>圣遗物：4 件「绝缘之旗印」最通用；若队伍充能充足，也可用 2 水 + 2 生命/宗室过渡。</li><li>主词条：生命或充能沙、水伤杯、暴击/暴伤头；副词条双暴、生命、充能。</li></ul></div><div class="ai-block"><h3>配队思路</h3><p>适合胡桃/宵宫等火 C 的双水体系，也可进入超绽放/感电队。常见组合：胡桃 + 夜兰 + 行秋 + 钟离，或夜兰 + 纳西妲 + 久岐忍的超绽放。</p></div><div class="ai-block"><h3>命座与培养</h3><ul><li>1 命增加 E 次数并给全队精通；2 命强化破局矢与 A4；4 命按标记提高全队生命值上限；6 命大幅提高破局矢暴伤。</li><li>0 命即可用，1 命手感提升明显。</li><li>优先保证充能 180% 左右（视队伍/武器），再堆生命与双暴。</li></ul></div>
+    <div class="ai-changes"><h3>本次改动与旧版主要差异</h3><ul><li>「破局」触发条件由脱战 5 秒改为不处于破局状态 4 秒后。</li><li>A4 的增伤对后台角色也能生效，后台角色获得 60% 效果。</li><li>新增「启玄·掷玉」：Q 协同攻击可消耗破局发射「玲珑破局矢」，造成基于生命值上限的水伤；大合仪提高破局矢与玲珑破局矢伤害。</li><li>C1 增加 E 次数并给全队精通；后续命座强化破局矢、生命值上限与暴伤，C4 的标记生命值加成提高到每层 15%、最多 60%。</li></ul></div>
+    <p class="ai-disclaimer">以上解析、配装与改动总结由 AI 生成，包含主观判断，非官方文案；具体数值与机制以正式服为准。</p>
+  
+  </div>
+</section>
   </main>
 
 </div>

@@ -361,6 +361,24 @@
     .jump{display:none}
     .skill,.passive,.const,.mat-panel{break-inside:avoid}
   }
+  .ai-box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surface)}
+  .ai-badge{display:inline-block;margin-bottom:9px;padding:2px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10.5px;font-weight:650;letter-spacing:.04em;line-height:1.7}
+  .ai-intro{margin:0 0 12px;color:var(--body);font-size:13.5px;line-height:1.9}
+  .ai-points{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-points li{margin:4px 0}
+  .ai-points strong{color:var(--ink)}
+  .ai-changes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-changes h3{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.5}
+  .ai-changes ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-changes li{margin:4px 0}
+  .ai-disclaimer{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--faint);font-size:11.5px;line-height:1.7}
+  @media (max-width:640px){.ai-box{padding:14px}}
+  .ai-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-block h3{margin:0 0 6px;font-size:14.5px;font-weight:650;line-height:1.5}
+  .ai-block p{margin:0 0 7px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block p:last-child{margin-bottom:0}
+  .ai-block ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -392,6 +410,7 @@
       <a href="#skills">技能</a>
       <a href="#passives">天赋</a>
       <a href="#consts">命座</a>
+      <a href="#ai">解析</a>
     </div>
     <div class="theme-switch" role="group" aria-label="背景颜色">
       <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
@@ -500,6 +519,17 @@
   <p>在一次朝起鹤云的鹤云幻化期间施放了1/2/3次步天梯后，该次鹤云幻化期间的闲云冲击波的暴击伤害提升15%/35%/70%。<br>闲云施放暮集竹星后的16秒内，朝起鹤云将不再进入冷却，该效果将在闲云施放8次朝起鹤云后移除。<br>小合仪：闲云冲击波还会使敌人防御力降低30%，持续16秒。</p>
 </div></div>
     </section>
+<section class="block" id="ai">
+  <h2><span class="num">05</span> AI 深度解析 <small>AI 生成</small></h2>
+  <div class="ai-box">
+    <span class="ai-badge">AI 生成内容</span>
+    <p class="ai-intro">闲云是风系法器辅助 / 治疗，核心是 E 步天梯与 Q 竹星，为下落攻击体系提供增伤、治疗与暴击支持。她是下落队的核心辅助之一。</p>
+    <div class="ai-block"><h3>机制解析</h3><p>E 步天梯提供位移与闲云冲击波，Q 召唤竹星持续治疗并为场上角色提供下落攻击增益。A1 通过冲击波为全队叠「风翎」，提高下落攻击暴击；A4 让竹星提供额外下落伤害。新「启玄·栖云」延长 Q 持续时间并让竹星攻击减抗。</p></div><div class="ai-block"><h3>玩法循环</h3><p>E 后接 Q，确保竹星覆盖主 C 的下落输出窗口；需要时用 E 调整位置并触发冲击波。充能是核心属性，建议优先保证 Q 循环。</p></div><div class="ai-block"><h3>配装建议</h3><ul><li>武器：鹤鸣余音、西风秘典、证誓之明瞳；优先攻击/充能。</li><li>圣遗物：4 件「昔时之歌」或 4 件「翠绿之影」；也可 2+2 攻击过渡。</li><li>主词条：攻击/充能沙、攻击杯、攻击头；副词条攻击、充能、暴击（西风）。</li></ul></div><div class="ai-block"><h3>配队思路</h3><p>适合魈、嘉明、胡桃等下落攻击体系；常见组合：魈 + 珐露珊 + 闲云 + 钟离。新版本启玄/璃月 体系也能吃到她的增益。</p></div><div class="ai-block"><h3>命座与培养</h3><ul><li>1 命增加 E 次数并强化风翎；2 命提高攻击力并惠及启玄队友；4 命增加竹星风伤；6 命使冲击波减防。</li><li>0 命即可用，优先保证 Q 循环与攻击力。</li><li>下落队中，闲云的充能需求通常高于纯辅助队。</li></ul></div>
+    <div class="ai-changes"><h3>本次改动与旧版主要差异</h3><ul><li>A1 的「风翎」新增暴伤加成（28%/32%/36%/40%），并可通过额外触发与竹星追加风伤。</li><li>新增「启玄·栖云」：Q 持续时间 +4 秒；大合仪使竹星攻击降低敌人对应元素抗性 40%。</li><li>C1 增加 E 次数并让风翎额外叠层；C2 提供攻击力并强化启玄队友；C4 增加竹星风伤；C6 使冲击波减防 30%。</li></ul></div>
+    <p class="ai-disclaimer">以上解析、配装与改动总结由 AI 生成，包含主观判断，非官方文案；具体数值与机制以正式服为准。</p>
+  
+  </div>
+</section>
   </main>
 
 </div>

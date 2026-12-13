@@ -361,6 +361,24 @@
     .jump{display:none}
     .skill,.passive,.const,.mat-panel{break-inside:avoid}
   }
+  .ai-box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surface)}
+  .ai-badge{display:inline-block;margin-bottom:9px;padding:2px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10.5px;font-weight:650;letter-spacing:.04em;line-height:1.7}
+  .ai-intro{margin:0 0 12px;color:var(--body);font-size:13.5px;line-height:1.9}
+  .ai-points{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-points li{margin:4px 0}
+  .ai-points strong{color:var(--ink)}
+  .ai-changes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-changes h3{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.5}
+  .ai-changes ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-changes li{margin:4px 0}
+  .ai-disclaimer{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--faint);font-size:11.5px;line-height:1.7}
+  @media (max-width:640px){.ai-box{padding:14px}}
+  .ai-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-block h3{margin:0 0 6px;font-size:14.5px;font-weight:650;line-height:1.5}
+  .ai-block p{margin:0 0 7px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block p:last-child{margin-bottom:0}
+  .ai-block ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block li{margin:4px 0}
 </style>
 </head>
 <body>
@@ -392,6 +410,7 @@
       <a href="#skills">技能</a>
       <a href="#passives">天赋</a>
       <a href="#consts">命座</a>
+      <a href="#ai">解析</a>
     </div>
     <div class="theme-switch" role="group" aria-label="背景颜色">
       <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
@@ -500,6 +519,17 @@
   <p>胡桃的生命值降至25%以下，或承受足以使她倒下的伤害时触发：<br>此次伤害不会使胡桃倒下，并在接下来的10秒内，胡桃的所有元素抗性和物理抗性提高200%，暴击率提高100%，并极大地提高抗打断能力。<br>这个效果在胡桃生命值为1时会自动触发。<br>该效果每60秒只能触发一次。<br><br>小合仪<br>上述效果获得强化：胡桃的生命值降至50%以下（而非25%以下）时，便会在接下来的10秒内，使胡桃的所有元素抗性与物理抗性提高200%，暴击率提高100%，并极大地提高抗打断能力，该效果每30秒只能触发一次。持续期间，基于胡桃暴击率超过100%的部分，每1点暴击率都会使胡桃的暴击伤害提高1.5%，至多通过这种方式使胡桃的暴击伤害提高150%。<br>此外，胡桃承受足以使她倒下的伤害时，还会使胡桃恢复相当于最大生命值40%的生命值，该效果每60秒至多触发一次。</p>
 </div></div>
     </section>
+<section class="block" id="ai">
+  <h2><span class="num">05</span> AI 深度解析 <small>AI 生成</small></h2>
+  <div class="ai-box">
+    <span class="ai-badge">AI 生成内容</span>
+    <p class="ai-intro">胡桃是火系长柄站场主 C，核心是 E 进入彼岸蝶舞后用重击打蒸发，并通过低生命值获得火伤加成。她的单体爆发很高，但控血、体力与生存要求也高。</p>
+    <div class="ai-block"><h3>机制解析</h3><p>E 消耗当前生命值，进入彼岸蝶舞状态，把普攻转为火伤并提高攻击力；状态结束后队伍其他角色获得暴击率加成。重击附带血梅香，Q 造成范围火伤并回血。A4 在生命值低于 50% 时提供火伤加成，新版本调整为 44%/33% 并在离开低血量后保留 8 秒。</p><p>新「启玄·散花」让 A1 的暴击增益覆盖启玄角色，并强化彼岸蝶舞期间的普攻/重击倍率。</p></div><div class="ai-block"><h3>玩法循环</h3><p>常见循环是 E → 普攻/重击（可用跳跃或闪避取消后摇）→ 低血量时 Q 收尾并回血。需要控制血量在 50% 以下，同时避免被击倒；队伍中最好有护盾或减伤。</p></div><div class="ai-block"><h3>配装建议</h3><ul><li>武器：护摩之杖、赤沙之杖、决斗之枪、匣里灭辰均可；优先双暴/生命/精通词条。</li><li>圣遗物：4 件「炽烈的炎之魔女」或 4 件「追忆之注连」；也可 2 火 + 2 生命/精通过渡。</li><li>主词条：生命或精通沙、火伤杯、暴击/暴伤头；副词条双暴、生命、精通。</li></ul></div><div class="ai-block"><h3>配队思路</h3><p>以蒸发为核心：胡桃 + 夜兰/行秋 + 钟离 + 枫原万叶是经典组合；新版本可搭配启玄/璃月 体系。双水能稳定挂水，钟离提供护盾，万叶聚怪减抗。</p></div><div class="ai-block"><h3>命座与培养</h3><ul><li>1 命重击不消耗体力，手感提升最大；2 命强化血梅香；4 命提供全队暴击；6 命大幅提高生存与暴击/暴伤。</li><li>优先 1 命，再考虑武器/双暴面板；6 命属于高配。</li><li>暴击率建议至少 60% 以上，保证重击蒸发稳定。</li></ul></div>
+    <div class="ai-changes"><h3>本次改动与旧版主要差异</h3><ul><li>新增「启玄·散花」及启玄队伍联动；A1 的暴击率增益现在也会覆盖启玄角色。</li><li>A4 低血量火伤加成改为 44% / 33%，且离开低血量后仍保留 8 秒。</li><li>C1 保留重击不耗体力，并追加「蝶影」机制：普攻后叠层，重击消耗层数追加伤害，满 4 层还有额外倍率。</li><li>C2 强化血梅香：伤害基于当前生命值上限，并让普攻也能施加血梅香。</li><li>C4 血梅香击杀可为全队提供暴击；C6 增加低血量抗性、暴击/暴伤与免死回血；Q 对单目标额外治疗。</li></ul></div>
+    <p class="ai-disclaimer">以上解析、配装与改动总结由 AI 生成，包含主观判断，非官方文案；具体数值与机制以正式服为准。</p>
+  
+  </div>
+</section>
   </main>
 
 </div>
