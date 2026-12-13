@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>如雷的盛怒 · 数据库</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f2f3f4;
+    --paper:#ffffff;
+    --surface:#f8f9fa;
+    --ink:#1b2127;
+    --body:#39424b;
+    --muted:#5e6873;
+    --faint:#6e7781;
+    --line:#e3e6e8;
+    --accent:#2b76b3;
+    --accent-soft:#edf6fc;
+    --accent-ink:#1f5a88;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;
+    --paper:#0d0f11;
+    --surface:#14171a;
+    --ink:#e9edf0;
+    --body:#c4ccd3;
+    --muted:#9aa4ae;
+    --faint:#85909a;
+    --line:#282e34;
+    --accent:#7fb9e6;
+    --accent-soft:#13222c;
+    --accent-ink:#b6d9f2;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:14px/1.7 "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .page{
+    max-width:760px;
+    margin:32px auto 48px;
+    padding:0 44px 36px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    transition:background-color .2s ease,border-color .2s ease;
+  }
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 16px;
+    padding-top:22px;
+  }
+  .back{
+    color:var(--muted);
+    font-size:12px;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+  }
+  .back:hover{color:var(--ink);border-bottom-color:var(--faint)}
+  .theme-switch{display:flex;flex:none;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+  .theme-switch button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:3px 8px;
+    font:inherit;
+    font-size:11px;
+    line-height:1.7;
+    cursor:pointer;
+  }
+  .theme-switch button + button{border-left:1px solid var(--line)}
+  .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .hero{display:flex;align-items:center;gap:24px;padding:36px 0 0}
+  .artifact-icon{
+    width:136px;
+    height:136px;
+    flex:none;
+    object-fit:contain;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:8px;
+  }
+  .hero-text{min-width:0}
+  .kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:12px;font-weight:650;line-height:1.6}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1{margin:3px 0 0;font-size:30px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+
+  .block{margin-top:34px}
+  .block h2{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:18px;font-weight:700;line-height:1.4}
+  .block h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .bonus{padding:12px 0;border-top:1px solid var(--line)}
+  .bonus:first-of-type{padding-top:0;border-top:0}
+  .bonus-label{display:block;margin:0 0 3px;color:var(--accent);font-size:11.5px;font-weight:650;line-height:1.5}
+  .bonus p{margin:0;color:var(--body);font-size:13.5px;line-height:1.85}
+  .bonus p + p{margin-top:4px}
+
+  .pieces{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0;padding:0;list-style:none}
+  .pieces li{padding:8px 0;border-top:1px solid var(--line);color:var(--body);font-size:13px;line-height:1.6}
+
+  @media (max-width:560px){
+    .page{margin:0;padding:0 20px 30px;border:0;border-radius:0}
+    .hero{display:block;padding-top:26px}
+    .artifact-icon{width:104px;height:104px;margin-bottom:12px}
+    h1{font-size:26px}
+    .block{margin-top:28px}
+    .pieces{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="index.html">← 展示页</a>
+    <div class="theme-switch" role="group" aria-label="背景颜色">
+      <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false" title="黑色背景">黑</button>
+    </div>
+  </div>
+  <header class="hero">
+    <img class="artifact-icon" src="data:image/webp;base64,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" alt="如雷的盛怒图标" width="136" height="136">
+    <div class="hero-text"><div class="kicker"><span class="dot"></span>圣遗物套装</div><h1>如雷的盛怒</h1></div>
+  </header>
+  <section class="block"><h2>套装效果</h2><div class="bonus"><span class="bonus-label">2件套</span><p>获得15%雷元素伤害加成。</p></div><div class="bonus"><span class="bonus-label">4件套</span><p>超载、感电、超导、超绽放反应造成的伤害提升40%，超激化反应带来的伤害提升提高20%，月感电、星超导反应造成的伤害提升20%。触发上述元素反应或原激化反应时，元素战技冷却时间减少1秒。该效果每0.8秒最多触发一次。</p></div></section>
+</div>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+</body>
+</html>

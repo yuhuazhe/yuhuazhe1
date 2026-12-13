@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海染砗磲 · 数据库</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f2f3f4;
+    --paper:#ffffff;
+    --surface:#f8f9fa;
+    --ink:#1b2127;
+    --body:#39424b;
+    --muted:#5e6873;
+    --faint:#6e7781;
+    --line:#e3e6e8;
+    --accent:#2b76b3;
+    --accent-soft:#edf6fc;
+    --accent-ink:#1f5a88;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;
+    --paper:#0d0f11;
+    --surface:#14171a;
+    --ink:#e9edf0;
+    --body:#c4ccd3;
+    --muted:#9aa4ae;
+    --faint:#85909a;
+    --line:#282e34;
+    --accent:#7fb9e6;
+    --accent-soft:#13222c;
+    --accent-ink:#b6d9f2;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:14px/1.7 "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .page{
+    max-width:760px;
+    margin:32px auto 48px;
+    padding:0 44px 36px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    transition:background-color .2s ease,border-color .2s ease;
+  }
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 16px;
+    padding-top:22px;
+  }
+  .back{
+    color:var(--muted);
+    font-size:12px;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+  }
+  .back:hover{color:var(--ink);border-bottom-color:var(--faint)}
+  .theme-switch{display:flex;flex:none;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+  .theme-switch button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:3px 8px;
+    font:inherit;
+    font-size:11px;
+    line-height:1.7;
+    cursor:pointer;
+  }
+  .theme-switch button + button{border-left:1px solid var(--line)}
+  .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .hero{display:flex;align-items:center;gap:24px;padding:36px 0 0}
+  .artifact-icon{
+    width:136px;
+    height:136px;
+    flex:none;
+    object-fit:contain;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:8px;
+  }
+  .hero-text{min-width:0}
+  .kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:12px;font-weight:650;line-height:1.6}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1{margin:3px 0 0;font-size:30px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+
+  .block{margin-top:34px}
+  .block h2{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:18px;font-weight:700;line-height:1.4}
+  .block h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .bonus{padding:12px 0;border-top:1px solid var(--line)}
+  .bonus:first-of-type{padding-top:0;border-top:0}
+  .bonus-label{display:block;margin:0 0 3px;color:var(--accent);font-size:11.5px;font-weight:650;line-height:1.5}
+  .bonus p{margin:0;color:var(--body);font-size:13.5px;line-height:1.85}
+  .bonus p + p{margin-top:4px}
+
+  .pieces{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0;padding:0;list-style:none}
+  .pieces li{padding:8px 0;border-top:1px solid var(--line);color:var(--body);font-size:13px;line-height:1.6}
+
+  @media (max-width:560px){
+    .page{margin:0;padding:0 20px 30px;border:0;border-radius:0}
+    .hero{display:block;padding-top:26px}
+    .artifact-icon{width:104px;height:104px;margin-bottom:12px}
+    h1{font-size:26px}
+    .block{margin-top:28px}
+    .pieces{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <a class="back" href="index.html">← 展示页</a>
+    <div class="theme-switch" role="group" aria-label="背景颜色">
+      <button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button>
+      <button type="button" data-set-theme="dark" aria-pressed="false" title="黑色背景">黑</button>
+    </div>
+  </div>
+  <header class="hero">
+    <img class="artifact-icon" src="data:image/webp;base64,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" alt="海染砗磲图标" width="136" height="136">
+    <div class="hero-text"><div class="kicker"><span class="dot"></span>圣遗物套装</div><h1>海染砗磲</h1></div>
+  </header>
+  <section class="block"><h2>套装效果</h2><div class="bonus"><span class="bonus-label">2件套</span><p>治疗加成提高15%。</p></div><div class="bonus"><span class="bonus-label">4件套</span><p>装备此圣遗物套装的角色对队伍中的角色进行治疗时，将产生持续3秒的海染泡沫，记录治疗的生命值回复量（包括溢出值）。持续时间结束时，海染泡沫将会爆炸，对周围的敌人造成90%累计回复量的伤害（该伤害结算方式同感电、超导等元素反应，但不受元素精通、等级或反应伤害加成效果影响）。每3.5秒至多产生一个海染泡沫；海染泡沫至多记录30000点回复量，含溢出部分的治疗量；自己的队伍中同时至多存在一个海染泡沫。装备此圣遗物套装的角色处于队伍后台时，依然能触发该效果。</p></div></section>
+</div>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+</body>
+</html>

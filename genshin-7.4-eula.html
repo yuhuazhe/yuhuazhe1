@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>优菈 · 数据库</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f2f3f4;
+    --paper:#ffffff;
+    --surface:#f8f9fa;
+    --surface-2:#fcfcfd;
+    --ink:#1b2127;
+    --body:#39424b;
+    --muted:#5e6873;
+    --faint:#6e7781;
+    --line:#e3e6e8;
+    --line-soft:#edf0f2;
+    --accent:#2b76b3;
+    --accent-soft:#edf6fc;
+    --accent-ink:#1f5a88;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;
+    --paper:#0d0f11;
+    --surface:#14171a;
+    --surface-2:#101316;
+    --ink:#e9edf0;
+    --body:#c4ccd3;
+    --muted:#9aa4ae;
+    --faint:#85909a;
+    --line:#282e34;
+    --line-soft:#20252a;
+    --accent:#7fb9e6;
+    --accent-soft:#13222c;
+    --accent-ink:#b6d9f2;
+    color-scheme:dark;
+  }
+  body.hydro{--accent:#2b76b3;--accent-soft:#edf6fc;--accent-ink:#1f5a88}
+  body.cryo{--accent:#2b7482;--accent-soft:#eef8f9;--accent-ink:#205f6b}
+  html[data-theme="dark"] body.hydro{--accent:#7fb9e6;--accent-soft:#13222c;--accent-ink:#b6d9f2}
+  html[data-theme="dark"] body.cryo{--accent:#7bc3cf;--accent-soft:#12262a;--accent-ink:#b9e4ea}
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:15px/1.75 "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .page{
+    max-width:1040px;
+    margin:32px auto 64px;
+    padding:0 56px 46px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    transition:background-color .2s ease,border-color .2s ease;
+  }
+  .topline{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 16px;
+    padding-top:32px;
+  }
+  .eyebrow{
+    color:var(--muted);
+    font-size:11.5px;
+    font-weight:650;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+  }
+  .other-link{
+    color:var(--muted);
+    font-size:12.5px;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+    white-space:nowrap;
+  }
+  .other-link:hover{color:var(--ink);border-bottom-color:var(--faint)}
+  .top-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+  .hero{display:flex;align-items:flex-start;gap:22px;margin-top:26px}
+  .portrait{
+    width:92px;
+    height:92px;
+    flex:none;
+    object-fit:cover;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:#fff;
+  }
+  .hero-text{flex:1;min-width:0}
+  .kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:12px;font-weight:650}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1{margin:2px 0 7px;font-size:37px;line-height:1.25;letter-spacing:-.02em;font-weight:700}
+  h1 .en{margin-left:10px;color:var(--faint);font-size:14px;font-weight:400;letter-spacing:0}
+  .role{max-width:78ch;margin:0;color:var(--muted);font-size:14px;line-height:1.85}
+  .vitals{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:1px;
+    margin-top:22px;
+    overflow:hidden;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  .vitals div{padding:10px 13px;background:var(--surface-2)}
+  .vitals span{display:block;color:var(--faint);font-size:11.5px;line-height:1.5}
+  .vitals b{display:block;margin-top:1px;color:var(--ink);font-size:14.5px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
+
+  .jump{
+    position:sticky;
+    top:0;
+    z-index:20;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:24px -56px 0;
+    padding:10px 56px;
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .jump-links{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .jump-links::-webkit-scrollbar{display:none}
+  .jump-links a{
+    padding:5px 9px;
+    border-radius:5px;
+    color:var(--muted);
+    font-size:12.5px;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .jump-links a:hover{color:var(--ink);background:var(--surface)}
+  .theme-switch{display:flex;flex:none;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+  .theme-switch button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:4px 9px;
+    font:inherit;
+    font-size:11.5px;
+    line-height:1.7;
+    cursor:pointer;
+  }
+  .theme-switch button + button{border-left:1px solid var(--line)}
+  .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .block{margin-top:42px;scroll-margin-top:66px}
+  .block > h2{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:0 0 16px;
+    font-size:19px;
+    line-height:1.4;
+    font-weight:700;
+  }
+  .block > h2 .num{color:var(--accent);font:650 11.5px/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em}
+  .block > h2 small{color:var(--faint);font-size:12px;font-weight:400}
+  .block > h2::after{content:"";flex:1;height:1px;margin-left:4px;background:var(--line)}
+  .section-note{margin:-7px 0 16px;color:var(--faint);font-size:12.5px;line-height:1.7}
+
+  .materials{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mat-panel{
+    padding:14px 16px 12px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:10px;
+  }
+  .mat-panel h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 8px;font-size:14px;font-weight:650}
+  .mat-panel h3 small{color:var(--faint);font-size:11.5px;font-weight:400}
+  .mat-row{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line-soft)}
+  .mat-label{padding-top:2px;color:var(--faint);font-size:11.5px;line-height:1.6}
+  .chips{display:flex;flex-wrap:wrap;gap:5px}
+  .chip{
+    display:inline-flex;
+    align-items:baseline;
+    gap:4px;
+    padding:2px 7px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:5px;
+    font-size:12.5px;
+    line-height:1.6;
+    white-space:nowrap;
+  }
+  .chip b{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+  .mat-total{
+    grid-column:1/-1;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:6px 16px;
+    margin-top:2px;
+    padding:10px 2px 0;
+    border-top:1px solid var(--line);
+    color:var(--muted);
+    font-size:12.5px;
+  }
+  .mat-total strong{color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+
+  .glossary{
+    margin:0 0 18px;
+    padding:9px 12px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:7px;
+    color:var(--muted);
+    font-size:12.5px;
+    line-height:1.85;
+  }
+  .glossary strong{color:var(--ink);font-weight:650}
+  .skill{padding:22px 0;border-top:1px solid var(--line)}
+  .skill:first-of-type{padding-top:2px;border-top:0}
+  .skill-head{display:flex;align-items:center;gap:9px;margin-bottom:5px}
+  .skill-type{
+    flex:none;
+    padding:2px 7px;
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+    border-radius:4px;
+    font-size:10.5px;
+    font-weight:650;
+    letter-spacing:.04em;
+    line-height:1.7;
+  }
+  .skill h3{margin:0;font-size:17px;font-weight:650;line-height:1.5}
+  .skill-desc{margin:3px 0 11px;color:var(--body);font-size:13.8px;line-height:1.85}
+  .callout{
+    margin:0 0 12px;
+    padding:9px 12px;
+    background:var(--accent-soft);
+    border-left:2px solid var(--accent);
+    border-radius:0 5px 5px 0;
+    color:var(--body);
+    font-size:12.8px;
+    line-height:1.8;
+  }
+  .callout strong{color:var(--ink);font-weight:650}
+  .rate-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:14px 0 6px;color:var(--faint);font-size:11.5px}
+  .rate-title span{color:var(--muted);font-weight:650}
+  .rate-wrap{overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:8px}
+  table.rate{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+  table.rate caption{text-align:left}
+  table.rate th,table.rate td{padding:6px 7px;border-bottom:1px solid var(--line-soft);white-space:nowrap;text-align:right;font-size:11.5px;line-height:1.55}
+  table.rate thead th{color:var(--faint);font-size:10.5px;font-weight:600;background:var(--surface)}
+  table.rate thead th.attr{text-align:left;color:var(--faint);width:132px;min-width:132px;position:sticky;left:0;z-index:3;background:var(--surface);white-space:normal}
+  table.rate thead th.lv10{color:var(--accent-ink);background:var(--accent-soft)}
+  table.rate tbody th{
+    text-align:left;
+    font-weight:500;
+    color:var(--body);
+    position:sticky;
+    left:0;
+    z-index:1;
+    background:var(--paper);
+    width:132px;
+    min-width:132px;
+    white-space:normal;
+    line-height:1.55;
+  }
+  table.rate tbody td{color:var(--ink)}
+  table.rate td.lv10{color:var(--accent-ink);background:var(--accent-soft);font-weight:650}
+  table.rate tbody tr:last-child th,table.rate tbody tr:last-child td{border-bottom:0}
+  .const-line{margin:8px 0 0;color:var(--faint);font-size:11.8px;line-height:1.8}
+  .const-line span{color:var(--muted);font-weight:600;margin-right:6px}
+
+  .passives{border-top:1px solid var(--line)}
+  .passive{display:grid;grid-template-columns:192px minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .passive h3{margin:0;font-size:14.2px;font-weight:650;line-height:1.6}
+  .unlock{display:inline-block;margin-top:3px;color:var(--faint);font-size:10.8px;line-height:1.5}
+  .passive p{margin:0;color:var(--body);font-size:13.2px;line-height:1.85}
+
+  .consts{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--line)}
+  .const{padding:14px 0;border-bottom:1px solid var(--line)}
+  .const-head{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+  .cnum{flex:none;padding:1px 5px;color:var(--accent-ink);border:1px solid currentColor;border-radius:4px;font:650 10.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+  .const h3{margin:0;font-size:13.8px;font-weight:650;line-height:1.6}
+  .const p{margin:0;color:var(--body);font-size:12.8px;line-height:1.8}
+
+  .weapon-card{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+  .weapon-art{width:118px;height:118px;object-fit:cover;border:1px solid var(--line);border-radius:10px;background:#fff}
+  .weapon-main{min-width:0}
+  .weapon-title{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:2px 0 5px;font-size:18px;font-weight:650;line-height:1.4}
+  .tag{display:inline-block;padding:1px 5px;border:1px solid var(--line);border-radius:4px;color:var(--faint);font-size:10.5px;font-weight:400;line-height:1.6}
+  .weapon-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;overflow:hidden;margin:9px 0 11px;background:var(--line);border:1px solid var(--line);border-radius:7px}
+  .weapon-stats div{padding:7px 10px;background:var(--paper)}
+  .weapon-stats span{display:block;color:var(--faint);font-size:10.8px;line-height:1.5}
+  .weapon-stats b{display:block;color:var(--ink);font-size:13.5px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
+  .weapon-effect{margin:0 0 5px;color:var(--body);font-size:13px;line-height:1.8}
+  .weapon-effect strong{color:var(--ink);font-weight:650}
+  .weapon-note{margin:0;color:var(--faint);font-size:11.5px;line-height:1.75}
+
+  .foot{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);color:var(--faint);font-size:11.8px;line-height:1.8}
+  .foot p{margin:0 0 4px}
+  .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .foot a:hover{border-bottom-color:var(--faint)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:900px){
+    .page{margin:16px;padding:0 34px 40px}
+    .jump{margin:22px -34px 0;padding:9px 34px}
+    .hero{gap:18px}
+    .portrait{width:78px;height:78px}
+    h1{font-size:31px}
+    .vitals{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .materials{grid-template-columns:1fr}
+    .passive{grid-template-columns:160px minmax(0,1fr);gap:14px}
+  }
+  @media (max-width:640px){
+    .page{margin:0;padding:0 20px 34px;border:0;border-radius:0}
+    .topline{padding-top:24px}
+    .other-link{font-size:11.5px}
+    .hero{display:block;margin-top:20px}
+    .portrait{width:72px;height:72px;margin-bottom:12px}
+    h1{font-size:28px}
+    h1 .en{font-size:12.5px;margin-left:7px}
+    .role{font-size:13.5px}
+    .vitals div{padding:8px 10px}
+    .jump{margin:20px -20px 0;padding:8px 20px;gap:8px}
+    .jump-links a{padding:4px 7px;font-size:12px}
+    .block{margin-top:32px;scroll-margin-top:58px}
+    .block > h2{font-size:17.5px}
+    .skill{padding:18px 0}
+    .skill h3{font-size:16px}
+    .rate-title{display:block}
+    .rate-title small{display:block;margin-top:1px}
+    .passive{display:block;padding:12px 0}
+    .passive h3{margin-bottom:3px}
+    .consts{grid-template-columns:1fr}
+    .const{padding:12px 0}
+    .weapon-card{display:block;padding:14px}
+    .weapon-art{width:84px;height:84px;margin-bottom:10px}
+    .weapon-title{font-size:17px}
+  }
+  @media print{
+    body{background:#fff;color:#111}
+    .page{margin:0;border:0;max-width:none;padding:0}
+    .jump{display:none}
+    .skill,.passive,.const,.mat-panel{break-inside:avoid}
+  }
+  .ai-box{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--surface)}
+  .ai-badge{display:inline-block;margin-bottom:9px;padding:2px 7px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);font-size:10.5px;font-weight:650;letter-spacing:.04em;line-height:1.7}
+  .ai-intro{margin:0 0 12px;color:var(--body);font-size:13.5px;line-height:1.9}
+  .ai-points{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-points li{margin:4px 0}
+  .ai-points strong{color:var(--ink)}
+  .ai-changes{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-changes h3{margin:0 0 6px;font-size:15px;font-weight:650;line-height:1.5}
+  .ai-changes ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-changes li{margin:4px 0}
+  .ai-disclaimer{margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);color:var(--faint);font-size:11.5px;line-height:1.7}
+  @media (max-width:640px){.ai-box{padding:14px}}
+  .ai-block{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .ai-block h3{margin:0 0 6px;font-size:14.5px;font-weight:650;line-height:1.5}
+  .ai-block p{margin:0 0 7px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block p:last-child{margin-bottom:0}
+  .ai-block ul{margin:0;padding-left:18px;color:var(--body);font-size:13px;line-height:1.9}
+  .ai-block li{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="masthead">
+    <div class="topline"><span class="eyebrow">Genshin Impact · 数据库</span><div class="top-links"><a class="other-link" href="index.html">← 展示页</a></div></div>
+    <div class="hero"><img class="portrait" src="data:image/webp;base64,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" alt="优菈头像" width="92" height="92"><div class="hero-text"><div class="kicker"><span class="dot"></span>5★ · 冰元素 · 双手剑</div><h1>优菈</h1></div></div>
+    <div class="vitals"><div><span>基础生命（90 级）</span><b>13226</b></div>
+      <div><span>基础攻击力</span><b>342</b></div>
+      <div><span>基础防御力</span><b>751</b></div>
+      <div><span>暴击伤害</span><b>38.4%</b></div></div>
+  </header>
+  <nav class="jump" aria-label="页面导航"><div class="jump-links"><a href="#asc">突破</a><a href="#skills">技能</a><a href="#passives">天赋</a><a href="#consts">命座</a></div><div class="theme-switch" role="group" aria-label="背景颜色"><button type="button" data-set-theme="light" aria-pressed="true" title="白色背景">白</button><button type="button" data-set-theme="dark" aria-pressed="false" title="黑色背景">黑</button></div></nav>
+  <main>
+    <section class="block" id="asc"><h2><span class="num">01</span> 突破材料</h2><div class="materials"><div class="mat-panel" style="grid-column:1/-1"><h3>所需材料<small>1 → 90 / 天赋 1 → 10</small></h3><div class="chips" style="padding-top:4px"><span class="chip">摩拉 <b>×5,377,500</b></span><span class="chip">蒲公英籽 <b>×168</b></span><span class="chip">哀叙冰玉碎屑 <b>×1</b></span><span class="chip">哀叙冰玉断片 <b>×9</b></span><span class="chip">哀叙冰玉块 <b>×9</b></span><span class="chip">哀叙冰玉 <b>×6</b></span><span class="chip">「抗争」的教导 <b>×9</b></span><span class="chip">「抗争」的指引 <b>×63</b></span><span class="chip">「抗争」的哲学 <b>×114</b></span><span class="chip">智识之冕 <b>×3</b></span><span class="chip">破损的面具 <b>×36</b></span><span class="chip">污秽的面具 <b>×96</b></span><span class="chip">不祥的面具 <b>×129</b></span><span class="chip">龙王之冕 <b>×18</b></span><span class="chip">晶凝之华 <b>×46</b></span></div></div></div></section>
+    <section class="block" id="skills"><h2><span class="num">02</span> 技能信息</h2><article class="skill"><div class="skill-head"><span class="skill-type">普攻</span><h3>西风剑术·宗室</h3></div><p class="skill-desc">普通攻击<br>进行至多五段的连续挥砍。<br><br>重击<br>持续消耗体力，快速进行连续的斩击。<br>重击结束时，会进行一次格外有力的挥砍。<br><br>下落攻击<br>从空中下坠冲击地面，攻击下落路径上的敌人，并在落地时造成范围伤害。</p><div class="rate-title"><span>技能倍率</span><small>Lv.1–15</small></div><div class="rate-wrap"><table class="rate"><caption class="sr-only">西风剑术·宗室 技能倍率，Lv.1 至 Lv.15</caption><thead><tr><th scope="col" class="attr">属性</th><th scope="col">Lv.1</th><th scope="col">Lv.2</th><th scope="col">Lv.3</th><th scope="col">Lv.4</th><th scope="col">Lv.5</th><th scope="col">Lv.6</th><th scope="col">Lv.7</th><th scope="col">Lv.8</th><th scope="col">Lv.9</th><th scope="col" class="lv10">Lv.10</th><th scope="col">Lv.11</th><th scope="col">Lv.12</th><th scope="col">Lv.13</th><th scope="col">Lv.14</th><th scope="col">Lv.15</th></tr></thead><tbody><tr><th scope="row">一段伤害</th><td>89.7%</td><td>97.0%</td><td>104.3%</td><td>114.8%</td><td>122.1%</td><td>130.4%</td><td>141.9%</td><td>153.4%</td><td>164.9%</td><td class="lv10">177.4%</td><td>191.7%</td><td>208.6%</td><td>225.5%</td><td>242.3%</td><td>260.7%</td></tr><tr><th scope="row">二段伤害</th><td>93.6%</td><td>101.2%</td><td>108.8%</td><td>119.7%</td><td>127.3%</td><td>136.0%</td><td>147.9%</td><td>159.9%</td><td>171.9%</td><td class="lv10">184.9%</td><td>199.9%</td><td>217.5%</td><td>235.1%</td><td>252.7%</td><td>271.8%</td></tr><tr><th scope="row">三段伤害</th><td>56.8%+56.8%</td><td>61.4%+61.4%</td><td>66.0%+66.0%</td><td>72.6%+72.6%</td><td>77.3%+77.3%</td><td>82.6%+82.6%</td><td>89.8%+89.8%</td><td>97.1%+97.1%</td><td>104.4%+104.4%</td><td class="lv10">112.3%+112.3%</td><td>121.4%+121.4%</td><td>132.0%+132.0%</td><td>142.7%+142.7%</td><td>153.4%+153.4%</td><td>165.0%+165.0%</td></tr><tr><th scope="row">四段伤害</th><td>112.6%</td><td>121.8%</td><td>131.0%</td><td>144.1%</td><td>153.2%</td><td>163.7%</td><td>178.1%</td><td>192.5%</td><td>206.9%</td><td class="lv10">222.7%</td><td>240.7%</td><td>261.9%</td><td>283.0%</td><td>304.2%</td><td>327.3%</td></tr><tr><th scope="row">五段伤害</th><td>71.8%+71.8%</td><td>77.7%+77.7%</td><td>83.5%+83.5%</td><td>91.9%+91.9%</td><td>97.7%+97.7%</td><td>104.4%+104.4%</td><td>113.6%+113.6%</td><td>122.8%+122.8%</td><td>132.0%+132.0%</td><td class="lv10">142.0%+142.0%</td><td>153.5%+153.5%</td><td>167.0%+167.0%</td><td>180.5%+180.5%</td><td>194.0%+194.0%</td><td>208.7%+208.7%</td></tr><tr><th scope="row">重击循环伤害</th><td>68.8%</td><td>74.4%</td><td>80.0%</td><td>88.0%</td><td>93.6%</td><td>100.0%</td><td>108.8%</td><td>117.6%</td><td>126.4%</td><td class="lv10">136.0%</td><td>147.0%</td><td>159.9%</td><td>172.9%</td><td>185.8%</td><td>199.9%</td></tr><tr><th scope="row">重击终结伤害</th><td>124%</td><td>135%</td><td>145%</td><td>159%</td><td>169%</td><td>181%</td><td>197%</td><td>213%</td><td>229%</td><td class="lv10">246%</td><td>266%</td><td>289%</td><td>313%</td><td>336%</td><td>361%</td></tr><tr><th scope="row">下坠期间伤害</th><td>74.6%</td><td>80.7%</td><td>86.7%</td><td>95.4%</td><td>101.5%</td><td>108.4%</td><td>118.0%</td><td>127.5%</td><td>137.0%</td><td class="lv10">147.4%</td><td>159.4%</td><td>173.4%</td><td>187.4%</td><td>201.4%</td><td>216.7%</td></tr><tr><th scope="row">低空/高空坠地冲击伤害</th><td>149%/186%</td><td>161%/201%</td><td>173%/217%</td><td>191%/238%</td><td>203%/253%</td><td>217%/271%</td><td>236%/295%</td><td>255%/318%</td><td>274%/342%</td><td class="lv10">295%/368%</td><td>319%/398%</td><td>347%/433%</td><td>375%/468%</td><td>403%/503%</td><td>433%/541%</td></tr></tbody></table></div><p class="const-line"><span>技能属性</span>重击体力消耗：每秒40.0点 · 最大持续时间：5.0秒</p></article><article class="skill"><div class="skill-head"><span class="skill-type">元素战技</span><h3>冰潮的涡旋</h3></div><p class="skill-desc">极寒的冰气、迅捷的剑舞。<br><br>点按<br>快速挥斩，造成冰元素伤害。<br>命中敌人时，优菈自己获得一层冷酷之心效果，最多叠加2次，每0.3秒内只能触发1次。<br><br>冷酷之心<br>提高优菈的抗打断能力和防御力。<br><br>长按<br>消耗所有的冷酷之心效果，并挥舞大剑向前挥砍，对前方的敌人造成冰元素范围伤害。<br>若消耗了冷酷之心效果，会使身边的敌人的物理抗性与冰元素抗性降低。<br>每一层被消耗的冷酷之心会转化为一柄冰涡之剑，对附近的敌人造成冰元素伤害。<br><br>「浪花就是这样打着旋，吞没了高贵的头冠。随后，冰冷浪潮的每一滴飞沫里，都映着一个金冠；每一滴浪沫，都闪烁着光。」</p><div class="rate-title"><span>技能倍率</span><small>Lv.1–15</small></div><div class="rate-wrap"><table class="rate"><caption class="sr-only">冰潮的涡旋 技能倍率，Lv.1 至 Lv.15</caption><thead><tr><th scope="col" class="attr">属性</th><th scope="col">Lv.1</th><th scope="col">Lv.2</th><th scope="col">Lv.3</th><th scope="col">Lv.4</th><th scope="col">Lv.5</th><th scope="col">Lv.6</th><th scope="col">Lv.7</th><th scope="col">Lv.8</th><th scope="col">Lv.9</th><th scope="col" class="lv10">Lv.10</th><th scope="col">Lv.11</th><th scope="col">Lv.12</th><th scope="col">Lv.13</th><th scope="col">Lv.14</th><th scope="col">Lv.15</th></tr></thead><tbody><tr><th scope="row">点按伤害</th><td>146%</td><td>157%</td><td>168%</td><td>183%</td><td>194%</td><td>205%</td><td>220%</td><td>234%</td><td>249%</td><td class="lv10">264%</td><td>278%</td><td>293%</td><td>311%</td><td>329%</td><td>348%</td></tr><tr><th scope="row">长按伤害</th><td>246%</td><td>264%</td><td>282%</td><td>307%</td><td>325%</td><td>344%</td><td>368%</td><td>393%</td><td>418%</td><td class="lv10">442%</td><td>467%</td><td>491%</td><td>522%</td><td>553%</td><td>583%</td></tr><tr><th scope="row">冰涡之剑伤害</th><td>96%</td><td>103%</td><td>110%</td><td>120%</td><td>127%</td><td>134%</td><td>144%</td><td>154%</td><td>163%</td><td class="lv10">173%</td><td>182%</td><td>192%</td><td>204%</td><td>216%</td><td>228%</td></tr><tr><th scope="row">物理抗性降低</th><td>16%</td><td>17%</td><td>18%</td><td>19%</td><td>20%</td><td>21%</td><td>22%</td><td>23%</td><td>24%</td><td class="lv10">25%</td><td>25%</td><td>25%</td><td>25%</td><td>25%</td><td>25%</td></tr><tr><th scope="row">冰元素抗性降低</th><td>16%</td><td>17%</td><td>18%</td><td>19%</td><td>20%</td><td>21%</td><td>22%</td><td>23%</td><td>24%</td><td class="lv10">25%</td><td>25%</td><td>25%</td><td>25%</td><td>25%</td><td>25%</td></tr></tbody></table></div><p class="const-line"><span>技能属性</span>防御力提升：每层30% · 冷酷之心持续时间：18.0秒 · 抗性降低时间：7.0秒 · 点按冷却时间：4.0秒 · 长按冷却时间：10.0秒</p></article><article class="skill"><div class="skill-head"><span class="skill-type">元素爆发</span><h3>凝浪之光剑</h3></div><p class="skill-desc">猛烈挥舞大剑，对周围的敌人造成冰元素伤害，并创造一柄跟随自己，至多持续存在7秒的光降之剑。<br>在持续期间内，光降之剑会提高优菈自己的抗打断能力，并在优菈自己的普通攻击、元素战技或元素爆发对敌人造成伤害时，为光降之剑积蓄能量。每0.1秒只能积攒一层能量。<br>持续时间结束后，光降之剑会降下并猛烈爆发，对周围的敌人造成物理伤害。<br>此伤害受益于光降之剑积蓄的能量层数。<br>优菈退场时，光降之剑会立即爆发。<br><br>沉沦是件很容易的事情。尽管如此，她仍想要冻结住这股潮流。</p><div class="rate-title"><span>技能倍率</span><small>Lv.1–15</small></div><div class="rate-wrap"><table class="rate"><caption class="sr-only">凝浪之光剑 技能倍率，Lv.1 至 Lv.15</caption><thead><tr><th scope="col" class="attr">属性</th><th scope="col">Lv.1</th><th scope="col">Lv.2</th><th scope="col">Lv.3</th><th scope="col">Lv.4</th><th scope="col">Lv.5</th><th scope="col">Lv.6</th><th scope="col">Lv.7</th><th scope="col">Lv.8</th><th scope="col">Lv.9</th><th scope="col" class="lv10">Lv.10</th><th scope="col">Lv.11</th><th scope="col">Lv.12</th><th scope="col">Lv.13</th><th scope="col">Lv.14</th><th scope="col">Lv.15</th></tr></thead><tbody><tr><th scope="row">技能伤害</th><td>246%</td><td>264%</td><td>282%</td><td>307%</td><td>325%</td><td>344%</td><td>368%</td><td>393%</td><td>418%</td><td class="lv10">442%</td><td>467%</td><td>491%</td><td>522%</td><td>553%</td><td>583%</td></tr><tr><th scope="row">光降之剑基础伤害</th><td>367.0%</td><td>396.9%</td><td>426.8%</td><td>469.5%</td><td>499.4%</td><td>533.5%</td><td>580.4%</td><td>627.4%</td><td>674.3%</td><td class="lv10">725.6%</td><td>784.2%</td><td>853.3%</td><td>922.3%</td><td>991.3%</td><td>1066.6%</td></tr><tr><th scope="row">每层能量伤害</th><td>75.0%</td><td>81.1%</td><td>87.2%</td><td>95.9%</td><td>102.0%</td><td>109.0%</td><td>118.6%</td><td>128.2%</td><td>137.8%</td><td class="lv10">148.2%</td><td>160.2%</td><td>174.3%</td><td>188.4%</td><td>202.5%</td><td>217.9%</td></tr></tbody></table></div><p class="const-line"><span>技能属性</span>能量层数上限：30 · 冷却时间：20.0秒 · 元素能量：80</p></article></section>
+    <section class="block" id="passives"><h2><span class="num">03</span> 天赋信息</h2><div class="passives"><div class="passive"><div><h3>潮卷冰削</h3><span class="unlock">突破 1</span></div><p>长按施放冰潮的涡旋时，若一次性消耗了2层冷酷之心效果，则创造会立即爆发的残缺光降之剑，造成相当于凝浪之光剑的光降之剑基础伤害50%的物理伤害。</p></div><div class="passive"><div><h3>战欲涌现</h3><span class="unlock">突破 4</span></div><p>施放凝浪之光剑时，重置冰潮的涡旋的冷却时间，并为优菈赋予一层冷酷之心效果。</p></div><div class="passive"><div><h3>贵族的自省</h3><span class="unlock">固有天赋</span></div><p>合成角色天赋素材时，有10%概率获得2倍产出。</p></div></div></section>
+    <section class="block" id="consts"><h2><span class="num">04</span> 命座信息 <small>浪沫座</small></h2><div class="consts"><div class="const"><div class="const-head"><span class="cnum">C1</span><h3>光潮的幻象</h3></div><p>消耗冰潮的涡旋的冷酷之心效果后，优菈的物理伤害加成提高30%，持续6秒，<br>每消耗一层冷酷之心，都会使这个效果的持续时间延长6秒，最多不会超过18秒。</p></div><div class="const"><div class="const-head"><span class="cnum">C2</span><h3>海沫的少女</h3></div><p>缩短冰潮的涡旋长按的冷却时间，使其降低至与点按的冷却时间相同。</p></div><div class="const"><div class="const-head"><span class="cnum">C3</span><h3>劳伦斯的血脉</h3></div><p>凝浪之光剑的技能等级提高3级。<br>至多提升至15级。</p></div><div class="const"><div class="const-head"><span class="cnum">C4</span><h3>自卑者的逞强</h3></div><p>对生命值低于50%的敌人，光降之剑造成的伤害提高25%。</p></div><div class="const"><div class="const-head"><span class="cnum">C5</span><h3>骑士的素质</h3></div><p>冰潮的涡旋的技能等级提高3级。<br>至多提升至15级。</p></div><div class="const"><div class="const-head"><span class="cnum">C6</span><h3>高贵者的义务</h3></div><p>凝浪之光剑创造的光降之剑立即获得5层能量。普通攻击、元素战技或元素爆发造成伤害使其积蓄能量层数时，有50%的概率额外获得一层。</p></div></div></section>
+  </main>
+</div>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+</body>
+</html>
