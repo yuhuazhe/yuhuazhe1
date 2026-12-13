@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白湖冬羽 · 数据库</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f2f3f4;
+    --paper:#ffffff;
+    --surface:#f8f9fa;
+    --ink:#1b2127;
+    --body:#39424b;
+    --muted:#5e6873;
+    --faint:#6e7781;
+    --line:#e3e6e8;
+    --accent:#2b76b3;
+    --accent-soft:#edf6fc;
+    --accent-ink:#1f5a88;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;
+    --paper:#0d0f11;
+    --surface:#14171a;
+    --ink:#e9edf0;
+    --body:#c4ccd3;
+    --muted:#9aa4ae;
+    --faint:#85909a;
+    --line:#282e34;
+    --accent:#7fb9e6;
+    --accent-soft:#13222c;
+    --accent-ink:#b6d9f2;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:14px/1.7 "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .page{
+    max-width:760px;
+    margin:32px auto 48px;
+    padding:0 44px 36px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    transition:background-color .2s ease,border-color .2s ease;
+  }
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 16px;
+    padding-top:22px;
+  }
+  .back{
+    color:var(--muted);
+    font-size:12px;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+  }
+  .back:hover{color:var(--ink);border-bottom-color:var(--faint)}
+  .theme-switch{display:flex;flex:none;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+  .theme-switch button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:3px 8px;
+    font:inherit;
+    font-size:11px;
+    line-height:1.7;
+    cursor:pointer;
+  }
+  .theme-switch button + button{border-left:1px solid var(--line)}
+  .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .hero{display:flex;align-items:center;gap:24px;padding:36px 0 0}
+  .weapon-art{
+    width:136px;
+    height:136px;
+    flex:none;
+    object-fit:contain;
+    background:var(--surface);
+    padding:8px;
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .hero-text{min-width:0}
+  .kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:12px;font-weight:650;line-height:1.6}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1{margin:3px 0 4px;font-size:30px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+  .level{margin:0;color:var(--faint);font-size:12px;line-height:1.6}
+
+  .stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    margin-top:24px;
+    overflow:hidden;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  .stats div{padding:11px 14px;background:var(--surface)}
+  .stats span{display:block;color:var(--faint);font-size:11px;line-height:1.5}
+  .stats b{display:block;margin-top:1px;color:var(--ink);font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
+
+  .block{margin-top:34px}
+  .block h2{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:18px;font-weight:700;line-height:1.4}
+  .block h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .effect-name{margin:0 0 4px;color:var(--faint);font-size:12px;font-weight:400;line-height:1.6}
+  .effect{margin:0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--body);font-size:13.5px;line-height:1.85}
+  .refine-title{margin:16px 0 6px;color:var(--muted);font-size:11.5px;font-weight:650;line-height:1.5}
+  .refine{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+  .refine table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+  .refine th,.refine td{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;text-align:right;white-space:nowrap}
+  .refine thead th{background:var(--surface);color:var(--faint);font-size:11px;font-weight:600}
+  .refine thead th:first-child,.refine tbody th{text-align:left}
+  .refine tbody th{color:var(--body);font-weight:650}
+  .refine tbody td{color:var(--ink)}
+  .refine tbody tr:last-child th,.refine tbody tr:last-child td{border-bottom:0}
+  .fixed{margin:8px 0 0;color:var(--faint);font-size:11.5px;line-height:1.8}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:560px){
+    .page{margin:0;padding:0 20px 30px;border:0;border-radius:0}
+    .hero{display:block;padding-top:26px}
+    .weapon-art{width:104px;height:104px;margin-bottom:12px}
+    h1{font-size:26px}
+    .block{margin-top:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+
+  .refine-desc{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.85}
+  .refine-desc thead th{color:var(--muted);font-size:11px;font-weight:650;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .refine-desc tbody th{width:54px;color:var(--accent);font-size:12px;text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .refine-desc tbody td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+  .refine-desc tbody tr:last-child th,.refine-desc tbody tr:last-child td{border-bottom:0}
+  .adapt{margin:12px 0 0;color:var(--faint);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="back" href="index.html">← 展示页</a><div class="theme-switch" role="group" aria-label="背景颜色"><button type="button" data-set-theme="light" aria-pressed="true">白</button><button type="button" data-set-theme="dark" aria-pressed="false">黑</button></div></div>
+  <header class="hero">
+    <img class="weapon-art" src="data:image/webp;base64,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" alt="白湖冬羽图标" width="136" height="136">
+    <div class="hero-text"><div class="kicker"><span class="dot"></span>5★ · 单手剑</div><h1>白湖冬羽</h1><p class="adapt">适配角色：奥黛塔</p></div>
+  </header>
+  <div class="stats"><div><span>基础攻击力</span><b>674</b></div><div><span>暴击率</span><b>22.1%</b></div></div>
+  <section class="block"><h2><span class="num">01</span> 武器效果</h2><p class="effect-name">雪鹄的终幕舞</p><p class="effect">装备者的元素战技命中敌人时，获得「湖色的哀告」：攻击力提升8%，持续8秒，至多叠加3层，每0.1秒至多触发一次，每层持续时间独立计算；持有3层时，装备者造成的星烁反应伤害的暴击伤害提升50%，且触发星烁反应或造成星烁反应伤害时，还会使装备者恢复4点元素能量。上述恢复元素能量的效果每3.5秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。</p></section>
+  <section class="block"><h2><span class="num">02</span> 精炼数值</h2><div class="refine"><table class="refine-desc"><caption class="sr-only">白湖冬羽 精炼数值 R1 至 R5</caption><thead><tr><th scope="col">精炼</th><th scope="col">效果</th></tr></thead><tbody><tr><th scope="row">R1</th><td>装备者的元素战技命中敌人时，获得「湖色的哀告」：攻击力提升8%，持续8秒，至多叠加3层，每0.1秒至多触发一次，每层持续时间独立计算；持有3层时，装备者造成的星烁反应伤害的暴击伤害提升50%，且触发星烁反应或造成星烁反应伤害时，还会使装备者恢复4点元素能量。上述恢复元素能量的效果每3.5秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R2</th><td>装备者的元素战技命中敌人时，获得「湖色的哀告」：攻击力提升10%，持续8秒，至多叠加3层，每0.1秒至多触发一次，每层持续时间独立计算；持有3层时，装备者造成的星烁反应伤害的暴击伤害提升65%，且触发星烁反应或造成星烁反应伤害时，还会使装备者恢复4.5点元素能量。上述恢复元素能量的效果每3.5秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R3</th><td>装备者的元素战技命中敌人时，获得「湖色的哀告」：攻击力提升12%，持续8秒，至多叠加3层，每0.1秒至多触发一次，每层持续时间独立计算；持有3层时，装备者造成的星烁反应伤害的暴击伤害提升80%，且触发星烁反应或造成星烁反应伤害时，还会使装备者恢复5点元素能量。上述恢复元素能量的效果每3.5秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R4</th><td>装备者的元素战技命中敌人时，获得「湖色的哀告」：攻击力提升14%，持续8秒，至多叠加3层，每0.1秒至多触发一次，每层持续时间独立计算；持有3层时，装备者造成的星烁反应伤害的暴击伤害提升95%，且触发星烁反应或造成星烁反应伤害时，还会使装备者恢复5.5点元素能量。上述恢复元素能量的效果每3.5秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R5</th><td>装备者的元素战技命中敌人时，获得「湖色的哀告」：攻击力提升16%，持续8秒，至多叠加3层，每0.1秒至多触发一次，每层持续时间独立计算；持有3层时，装备者造成的星烁反应伤害的暴击伤害提升110%，且触发星烁反应或造成星烁反应伤害时，还会使装备者恢复6点元素能量。上述恢复元素能量的效果每3.5秒至多触发一次。装备者处于队伍后台时，依然能触发上述效果。</td></tr></tbody></table></div></section>
+</div>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+</body>
+</html>

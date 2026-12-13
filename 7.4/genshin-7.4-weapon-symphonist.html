@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香韵奏者 · 数据库</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f2f3f4;
+    --paper:#ffffff;
+    --surface:#f8f9fa;
+    --ink:#1b2127;
+    --body:#39424b;
+    --muted:#5e6873;
+    --faint:#6e7781;
+    --line:#e3e6e8;
+    --accent:#2b76b3;
+    --accent-soft:#edf6fc;
+    --accent-ink:#1f5a88;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;
+    --paper:#0d0f11;
+    --surface:#14171a;
+    --ink:#e9edf0;
+    --body:#c4ccd3;
+    --muted:#9aa4ae;
+    --faint:#85909a;
+    --line:#282e34;
+    --accent:#7fb9e6;
+    --accent-soft:#13222c;
+    --accent-ink:#b6d9f2;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:14px/1.7 "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .page{
+    max-width:760px;
+    margin:32px auto 48px;
+    padding:0 44px 36px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    transition:background-color .2s ease,border-color .2s ease;
+  }
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 16px;
+    padding-top:22px;
+  }
+  .back{
+    color:var(--muted);
+    font-size:12px;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+  }
+  .back:hover{color:var(--ink);border-bottom-color:var(--faint)}
+  .theme-switch{display:flex;flex:none;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+  .theme-switch button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:3px 8px;
+    font:inherit;
+    font-size:11px;
+    line-height:1.7;
+    cursor:pointer;
+  }
+  .theme-switch button + button{border-left:1px solid var(--line)}
+  .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .hero{display:flex;align-items:center;gap:24px;padding:36px 0 0}
+  .weapon-art{
+    width:136px;
+    height:136px;
+    flex:none;
+    object-fit:contain;
+    background:var(--surface);
+    padding:8px;
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .hero-text{min-width:0}
+  .kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:12px;font-weight:650;line-height:1.6}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1{margin:3px 0 4px;font-size:30px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+  .level{margin:0;color:var(--faint);font-size:12px;line-height:1.6}
+
+  .stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    margin-top:24px;
+    overflow:hidden;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  .stats div{padding:11px 14px;background:var(--surface)}
+  .stats span{display:block;color:var(--faint);font-size:11px;line-height:1.5}
+  .stats b{display:block;margin-top:1px;color:var(--ink);font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
+
+  .block{margin-top:34px}
+  .block h2{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:18px;font-weight:700;line-height:1.4}
+  .block h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .effect-name{margin:0 0 4px;color:var(--faint);font-size:12px;font-weight:400;line-height:1.6}
+  .effect{margin:0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--body);font-size:13.5px;line-height:1.85}
+  .refine-title{margin:16px 0 6px;color:var(--muted);font-size:11.5px;font-weight:650;line-height:1.5}
+  .refine{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+  .refine table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+  .refine th,.refine td{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;text-align:right;white-space:nowrap}
+  .refine thead th{background:var(--surface);color:var(--faint);font-size:11px;font-weight:600}
+  .refine thead th:first-child,.refine tbody th{text-align:left}
+  .refine tbody th{color:var(--body);font-weight:650}
+  .refine tbody td{color:var(--ink)}
+  .refine tbody tr:last-child th,.refine tbody tr:last-child td{border-bottom:0}
+  .fixed{margin:8px 0 0;color:var(--faint);font-size:11.5px;line-height:1.8}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:560px){
+    .page{margin:0;padding:0 20px 30px;border:0;border-radius:0}
+    .hero{display:block;padding-top:26px}
+    .weapon-art{width:104px;height:104px;margin-bottom:12px}
+    h1{font-size:26px}
+    .block{margin-top:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+
+  .refine-desc{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.85}
+  .refine-desc thead th{color:var(--muted);font-size:11px;font-weight:650;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .refine-desc tbody th{width:54px;color:var(--accent);font-size:12px;text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .refine-desc tbody td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+  .refine-desc tbody tr:last-child th,.refine-desc tbody tr:last-child td{border-bottom:0}
+  .adapt{margin:12px 0 0;color:var(--faint);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="back" href="index.html">← 展示页</a><div class="theme-switch" role="group" aria-label="背景颜色"><button type="button" data-set-theme="light" aria-pressed="true">白</button><button type="button" data-set-theme="dark" aria-pressed="false">黑</button></div></div>
+  <header class="hero">
+    <img class="weapon-art" src="data:image/webp;base64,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" alt="香韵奏者图标" width="136" height="136">
+    <div class="hero-text"><div class="kicker"><span class="dot"></span>5★ · 长柄武器</div><h1>香韵奏者</h1><p class="adapt">适配角色：阿罗夏（无专属五星，作为最适配五星）</p></div>
+  </header>
+  <div class="stats"><div><span>基础攻击力</span><b>608</b></div><div><span>暴击伤害</span><b>66.2%</b></div></div>
+  <section class="block"><h2><span class="num">01</span> 武器效果</h2><p class="effect-name">百味交响</p><p class="effect">攻击力提升12%；当装备此武器的角色处于队伍后台时，攻击力额外提升12%。进行治疗后，装备者与受到治疗的角色会获得「甘美回奏」的效果，攻击力提升32%，持续3秒。装备者处于队伍后台时，依然能触发上述效果。</p></section>
+  <section class="block"><h2><span class="num">02</span> 精炼数值</h2><div class="refine"><table class="refine-desc"><caption class="sr-only">香韵奏者 精炼数值 R1 至 R5</caption><thead><tr><th scope="col">精炼</th><th scope="col">效果</th></tr></thead><tbody><tr><th scope="row">R1</th><td>攻击力提升12%；当装备此武器的角色处于队伍后台时，攻击力额外提升12%。进行治疗后，装备者与受到治疗的角色会获得「甘美回奏」的效果，攻击力提升32%，持续3秒。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R2</th><td>攻击力提升15%；当装备此武器的角色处于队伍后台时，攻击力额外提升15%。进行治疗后，装备者与受到治疗的角色会获得「甘美回奏」的效果，攻击力提升40%，持续3秒。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R3</th><td>攻击力提升18%；当装备此武器的角色处于队伍后台时，攻击力额外提升18%。进行治疗后，装备者与受到治疗的角色会获得「甘美回奏」的效果，攻击力提升48%，持续3秒。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R4</th><td>攻击力提升21%；当装备此武器的角色处于队伍后台时，攻击力额外提升21%。进行治疗后，装备者与受到治疗的角色会获得「甘美回奏」的效果，攻击力提升56%，持续3秒。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R5</th><td>攻击力提升24%；当装备此武器的角色处于队伍后台时，攻击力额外提升24%。进行治疗后，装备者与受到治疗的角色会获得「甘美回奏」的效果，攻击力提升64%，持续3秒。装备者处于队伍后台时，依然能触发上述效果。</td></tr></tbody></table></div></section>
+</div>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+</body>
+</html>

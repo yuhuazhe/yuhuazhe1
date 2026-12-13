@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>超越之匙 · 数据库</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f2f3f4;
+    --paper:#ffffff;
+    --surface:#f8f9fa;
+    --ink:#1b2127;
+    --body:#39424b;
+    --muted:#5e6873;
+    --faint:#6e7781;
+    --line:#e3e6e8;
+    --accent:#2b76b3;
+    --accent-soft:#edf6fc;
+    --accent-ink:#1f5a88;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;
+    --paper:#0d0f11;
+    --surface:#14171a;
+    --ink:#e9edf0;
+    --body:#c4ccd3;
+    --muted:#9aa4ae;
+    --faint:#85909a;
+    --line:#282e34;
+    --accent:#7fb9e6;
+    --accent-soft:#13222c;
+    --accent-ink:#b6d9f2;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:14px/1.7 "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .page{
+    max-width:760px;
+    margin:32px auto 48px;
+    padding:0 44px 36px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    transition:background-color .2s ease,border-color .2s ease;
+  }
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 16px;
+    padding-top:22px;
+  }
+  .back{
+    color:var(--muted);
+    font-size:12px;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+  }
+  .back:hover{color:var(--ink);border-bottom-color:var(--faint)}
+  .theme-switch{display:flex;flex:none;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+  .theme-switch button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:3px 8px;
+    font:inherit;
+    font-size:11px;
+    line-height:1.7;
+    cursor:pointer;
+  }
+  .theme-switch button + button{border-left:1px solid var(--line)}
+  .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .hero{display:flex;align-items:center;gap:24px;padding:36px 0 0}
+  .weapon-art{
+    width:136px;
+    height:136px;
+    flex:none;
+    object-fit:contain;
+    background:var(--surface);
+    padding:8px;
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .hero-text{min-width:0}
+  .kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:12px;font-weight:650;line-height:1.6}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1{margin:3px 0 4px;font-size:30px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+  .level{margin:0;color:var(--faint);font-size:12px;line-height:1.6}
+
+  .stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    margin-top:24px;
+    overflow:hidden;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  .stats div{padding:11px 14px;background:var(--surface)}
+  .stats span{display:block;color:var(--faint);font-size:11px;line-height:1.5}
+  .stats b{display:block;margin-top:1px;color:var(--ink);font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
+
+  .block{margin-top:34px}
+  .block h2{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:18px;font-weight:700;line-height:1.4}
+  .block h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .effect-name{margin:0 0 4px;color:var(--faint);font-size:12px;font-weight:400;line-height:1.6}
+  .effect{margin:0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--body);font-size:13.5px;line-height:1.85}
+  .refine-title{margin:16px 0 6px;color:var(--muted);font-size:11.5px;font-weight:650;line-height:1.5}
+  .refine{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+  .refine table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+  .refine th,.refine td{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;text-align:right;white-space:nowrap}
+  .refine thead th{background:var(--surface);color:var(--faint);font-size:11px;font-weight:600}
+  .refine thead th:first-child,.refine tbody th{text-align:left}
+  .refine tbody th{color:var(--body);font-weight:650}
+  .refine tbody td{color:var(--ink)}
+  .refine tbody tr:last-child th,.refine tbody tr:last-child td{border-bottom:0}
+  .fixed{margin:8px 0 0;color:var(--faint);font-size:11.5px;line-height:1.8}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:560px){
+    .page{margin:0;padding:0 20px 30px;border:0;border-radius:0}
+    .hero{display:block;padding-top:26px}
+    .weapon-art{width:104px;height:104px;margin-bottom:12px}
+    h1{font-size:26px}
+    .block{margin-top:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+
+  .refine-desc{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.85}
+  .refine-desc thead th{color:var(--muted);font-size:11px;font-weight:650;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .refine-desc tbody th{width:54px;color:var(--accent);font-size:12px;text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .refine-desc tbody td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+  .refine-desc tbody tr:last-child th,.refine-desc tbody tr:last-child td{border-bottom:0}
+  .adapt{margin:12px 0 0;color:var(--faint);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="back" href="index.html">← 展示页</a><div class="theme-switch" role="group" aria-label="背景颜色"><button type="button" data-set-theme="light" aria-pressed="true">白</button><button type="button" data-set-theme="dark" aria-pressed="false">黑</button></div></div>
+  <header class="hero">
+    <img class="weapon-art" src="data:image/webp;base64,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" alt="超越之匙图标" width="136" height="136">
+    <div class="hero-text"><div class="kicker"><span class="dot"></span>5★ · 双手剑</div><h1>超越之匙</h1><p class="adapt">适配角色：桑多涅</p></div>
+  </header>
+  <div class="stats"><div><span>基础攻击力</span><b>674</b></div><div><span>暴击伤害</span><b>44.1%</b></div></div>
+  <section class="block"><h2><span class="num">01</span> 武器效果</h2><p class="effect-name">白女皇的升变</p><p class="effect">攻击力提升28%。\<br>此外，装备者的重击每次命中敌人后，都会短暂达成「超越」：使装备者的星超导和星扩散反应伤害提升16%，持续5秒。该效果至多叠加3层，每0.2秒至多叠加一层。</p></section>
+  <section class="block"><h2><span class="num">02</span> 精炼数值</h2><div class="refine"><table class="refine-desc"><caption class="sr-only">超越之匙 精炼数值 R1 至 R5</caption><thead><tr><th scope="col">精炼</th><th scope="col">效果</th></tr></thead><tbody><tr><th scope="row">R1</th><td>攻击力提升28%。\<br>此外，装备者的重击每次命中敌人后，都会短暂达成「超越」：使装备者的星超导和星扩散反应伤害提升16%，持续5秒。该效果至多叠加3层，每0.2秒至多叠加一层。</td></tr><tr><th scope="row">R2</th><td>攻击力提升35%。\<br>此外，装备者的重击每次命中敌人后，都会短暂达成「超越」：使装备者的星超导和星扩散反应伤害提升20%，持续5秒。该效果至多叠加3层，每0.2秒至多叠加一层。</td></tr><tr><th scope="row">R3</th><td>攻击力提升42%。\<br>此外，装备者的重击每次命中敌人后，都会短暂达成「超越」：使装备者的星超导和星扩散反应伤害提升24%，持续5秒。该效果至多叠加3层，每0.2秒至多叠加一层。</td></tr><tr><th scope="row">R4</th><td>攻击力提升49%。\<br>此外，装备者的重击每次命中敌人后，都会短暂达成「超越」：使装备者的星超导和星扩散反应伤害提升28%，持续5秒。该效果至多叠加3层，每0.2秒至多叠加一层。</td></tr><tr><th scope="row">R5</th><td>攻击力提升56%。\<br>此外，装备者的重击每次命中敌人后，都会短暂达成「超越」：使装备者的星超导和星扩散反应伤害提升32%，持续5秒。该效果至多叠加3层，每0.2秒至多叠加一层。</td></tr></tbody></table></div></section>
+</div>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+</body>
+</html>

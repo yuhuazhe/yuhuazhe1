@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>秘星典谕 · 数据库</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f2f3f4;
+    --paper:#ffffff;
+    --surface:#f8f9fa;
+    --ink:#1b2127;
+    --body:#39424b;
+    --muted:#5e6873;
+    --faint:#6e7781;
+    --line:#e3e6e8;
+    --accent:#2b76b3;
+    --accent-soft:#edf6fc;
+    --accent-ink:#1f5a88;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;
+    --paper:#0d0f11;
+    --surface:#14171a;
+    --ink:#e9edf0;
+    --body:#c4ccd3;
+    --muted:#9aa4ae;
+    --faint:#85909a;
+    --line:#282e34;
+    --accent:#7fb9e6;
+    --accent-soft:#13222c;
+    --accent-ink:#b6d9f2;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:14px/1.7 "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .page{
+    max-width:760px;
+    margin:32px auto 48px;
+    padding:0 44px 36px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    transition:background-color .2s ease,border-color .2s ease;
+  }
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 16px;
+    padding-top:22px;
+  }
+  .back{
+    color:var(--muted);
+    font-size:12px;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+  }
+  .back:hover{color:var(--ink);border-bottom-color:var(--faint)}
+  .theme-switch{display:flex;flex:none;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+  .theme-switch button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:3px 8px;
+    font:inherit;
+    font-size:11px;
+    line-height:1.7;
+    cursor:pointer;
+  }
+  .theme-switch button + button{border-left:1px solid var(--line)}
+  .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .hero{display:flex;align-items:center;gap:24px;padding:36px 0 0}
+  .weapon-art{
+    width:136px;
+    height:136px;
+    flex:none;
+    object-fit:contain;
+    background:var(--surface);
+    padding:8px;
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .hero-text{min-width:0}
+  .kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:12px;font-weight:650;line-height:1.6}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1{margin:3px 0 4px;font-size:30px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+  .level{margin:0;color:var(--faint);font-size:12px;line-height:1.6}
+
+  .stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    margin-top:24px;
+    overflow:hidden;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  .stats div{padding:11px 14px;background:var(--surface)}
+  .stats span{display:block;color:var(--faint);font-size:11px;line-height:1.5}
+  .stats b{display:block;margin-top:1px;color:var(--ink);font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
+
+  .block{margin-top:34px}
+  .block h2{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:18px;font-weight:700;line-height:1.4}
+  .block h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .effect-name{margin:0 0 4px;color:var(--faint);font-size:12px;font-weight:400;line-height:1.6}
+  .effect{margin:0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--body);font-size:13.5px;line-height:1.85}
+  .refine-title{margin:16px 0 6px;color:var(--muted);font-size:11.5px;font-weight:650;line-height:1.5}
+  .refine{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+  .refine table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+  .refine th,.refine td{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;text-align:right;white-space:nowrap}
+  .refine thead th{background:var(--surface);color:var(--faint);font-size:11px;font-weight:600}
+  .refine thead th:first-child,.refine tbody th{text-align:left}
+  .refine tbody th{color:var(--body);font-weight:650}
+  .refine tbody td{color:var(--ink)}
+  .refine tbody tr:last-child th,.refine tbody tr:last-child td{border-bottom:0}
+  .fixed{margin:8px 0 0;color:var(--faint);font-size:11.5px;line-height:1.8}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:560px){
+    .page{margin:0;padding:0 20px 30px;border:0;border-radius:0}
+    .hero{display:block;padding-top:26px}
+    .weapon-art{width:104px;height:104px;margin-bottom:12px}
+    h1{font-size:26px}
+    .block{margin-top:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+
+  .refine-desc{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.85}
+  .refine-desc thead th{color:var(--muted);font-size:11px;font-weight:650;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .refine-desc tbody th{width:54px;color:var(--accent);font-size:12px;text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .refine-desc tbody td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+  .refine-desc tbody tr:last-child th,.refine-desc tbody tr:last-child td{border-bottom:0}
+  .adapt{margin:12px 0 0;color:var(--faint);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="back" href="index.html">← 展示页</a><div class="theme-switch" role="group" aria-label="背景颜色"><button type="button" data-set-theme="light" aria-pressed="true">白</button><button type="button" data-set-theme="dark" aria-pressed="false">黑</button></div></div>
+  <header class="hero">
+    <img class="weapon-art" src="data:image/webp;base64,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" alt="秘星典谕图标" width="136" height="136">
+    <div class="hero-text"><div class="kicker"><span class="dot"></span>5★ · 法器</div><h1>秘星典谕</h1><p class="adapt">适配角色：米提亚</p></div>
+  </header>
+  <div class="stats"><div><span>基础攻击力</span><b>542</b></div><div><span>暴击伤害</span><b>88.2%</b></div></div>
+  <section class="block"><h2><span class="num">01</span> 武器效果</h2><p class="effect-name">辰星的流迹</p><p class="effect">暴击伤害提升24%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升48点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升24点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。\<br>辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升12%。\<br>装备者处于队伍后台时，依然能触发上述效果。</p></section>
+  <section class="block"><h2><span class="num">02</span> 精炼数值</h2><div class="refine"><table class="refine-desc"><caption class="sr-only">秘星典谕 精炼数值 R1 至 R5</caption><thead><tr><th scope="col">精炼</th><th scope="col">效果</th></tr></thead><tbody><tr><th scope="row">R1</th><td>暴击伤害提升24%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升48点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升24点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。\<br>辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升12%。\<br>装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R2</th><td>暴击伤害提升30%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升60点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升30点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。\<br>辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升15%。\<br>装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R3</th><td>暴击伤害提升36%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升72点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升36点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。\<br>辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升18%。\<br>装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R4</th><td>暴击伤害提升42%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升84点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升42点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。\<br>辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升21%。\<br>装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R5</th><td>暴击伤害提升48%。施放元素战技时，装备者获得「晶质调合」效果：元素精通提升96点，持续20秒；持续期间，队伍中附近的角色触发元素反应时，装备者还会获得一层「炬中法度」，使元素精通进一步提升48点，该效果至多叠加3层，持续至「晶质调合」效果结束或再次施放元素战技。\<br>辉映·星超导：每层「炬中法度」还会使装备者造成的星超导反应伤害的暴击伤害提升24%。\<br>装备者处于队伍后台时，依然能触发上述效果。</td></tr></tbody></table></div></section>
+</div>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+</body>
+</html>

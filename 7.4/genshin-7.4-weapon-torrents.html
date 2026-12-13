@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>春潮 · 数据库</title>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f2f3f4;
+    --paper:#ffffff;
+    --surface:#f8f9fa;
+    --ink:#1b2127;
+    --body:#39424b;
+    --muted:#5e6873;
+    --faint:#6e7781;
+    --line:#e3e6e8;
+    --accent:#2b76b3;
+    --accent-soft:#edf6fc;
+    --accent-ink:#1f5a88;
+    color-scheme:light;
+  }
+  html[data-theme="dark"]{
+    --bg:#000000;
+    --paper:#0d0f11;
+    --surface:#14171a;
+    --ink:#e9edf0;
+    --body:#c4ccd3;
+    --muted:#9aa4ae;
+    --faint:#85909a;
+    --line:#282e34;
+    --accent:#7fb9e6;
+    --accent-soft:#13222c;
+    --accent-ink:#b6d9f2;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font:14px/1.7 "Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    transition:background-color .2s ease,color .2s ease;
+  }
+  .page{
+    max-width:760px;
+    margin:32px auto 48px;
+    padding:0 44px 36px;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    transition:background-color .2s ease,border-color .2s ease;
+  }
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px 16px;
+    padding-top:22px;
+  }
+  .back{
+    color:var(--muted);
+    font-size:12px;
+    text-decoration:none;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1px;
+  }
+  .back:hover{color:var(--ink);border-bottom-color:var(--faint)}
+  .theme-switch{display:flex;flex:none;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:6px}
+  .theme-switch button{
+    appearance:none;
+    border:0;
+    background:transparent;
+    color:var(--muted);
+    padding:3px 8px;
+    font:inherit;
+    font-size:11px;
+    line-height:1.7;
+    cursor:pointer;
+  }
+  .theme-switch button + button{border-left:1px solid var(--line)}
+  .theme-switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .theme-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .hero{display:flex;align-items:center;gap:24px;padding:36px 0 0}
+  .weapon-art{
+    width:136px;
+    height:136px;
+    flex:none;
+    object-fit:contain;
+    background:var(--surface);
+    padding:8px;
+    border:1px solid var(--line);
+    border-radius:12px;
+  }
+  .hero-text{min-width:0}
+  .kicker{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:12px;font-weight:650;line-height:1.6}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+  h1{margin:3px 0 4px;font-size:30px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+  .level{margin:0;color:var(--faint);font-size:12px;line-height:1.6}
+
+  .stats{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    margin-top:24px;
+    overflow:hidden;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:8px;
+  }
+  .stats div{padding:11px 14px;background:var(--surface)}
+  .stats span{display:block;color:var(--faint);font-size:11px;line-height:1.5}
+  .stats b{display:block;margin-top:1px;color:var(--ink);font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.5}
+
+  .block{margin-top:34px}
+  .block h2{display:flex;align-items:center;gap:9px;margin:0 0 14px;font-size:18px;font-weight:700;line-height:1.4}
+  .block h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .effect-name{margin:0 0 4px;color:var(--faint);font-size:12px;font-weight:400;line-height:1.6}
+  .effect{margin:0;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--body);font-size:13.5px;line-height:1.85}
+  .refine-title{margin:16px 0 6px;color:var(--muted);font-size:11.5px;font-weight:650;line-height:1.5}
+  .refine{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+  .refine table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+  .refine th,.refine td{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12.5px;text-align:right;white-space:nowrap}
+  .refine thead th{background:var(--surface);color:var(--faint);font-size:11px;font-weight:600}
+  .refine thead th:first-child,.refine tbody th{text-align:left}
+  .refine tbody th{color:var(--body);font-weight:650}
+  .refine tbody td{color:var(--ink)}
+  .refine tbody tr:last-child th,.refine tbody tr:last-child td{border-bottom:0}
+  .fixed{margin:8px 0 0;color:var(--faint);font-size:11.5px;line-height:1.8}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  @media (max-width:560px){
+    .page{margin:0;padding:0 20px 30px;border:0;border-radius:0}
+    .hero{display:block;padding-top:26px}
+    .weapon-art{width:104px;height:104px;margin-bottom:12px}
+    h1{font-size:26px}
+    .block{margin-top:28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+
+  .refine-desc{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.85}
+  .refine-desc thead th{color:var(--muted);font-size:11px;font-weight:650;text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .refine-desc tbody th{width:54px;color:var(--accent);font-size:12px;text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .refine-desc tbody td{padding:9px 10px;border-bottom:1px solid var(--line);color:var(--body);vertical-align:top}
+  .refine-desc tbody tr:last-child th,.refine-desc tbody tr:last-child td{border-bottom:0}
+  .adapt{margin:12px 0 0;color:var(--faint);font-size:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar"><a class="back" href="index.html">← 展示页</a><div class="theme-switch" role="group" aria-label="背景颜色"><button type="button" data-set-theme="light" aria-pressed="true">白</button><button type="button" data-set-theme="dark" aria-pressed="false">黑</button></div></div>
+  <header class="hero">
+    <img class="weapon-art" src="data:image/webp;base64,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" alt="春潮图标" width="136" height="136">
+    <div class="hero-text"><div class="kicker"><span class="dot"></span>5★ · 双手剑</div><h1>春潮</h1><p class="adapt">适配角色：达妮卡</p></div>
+  </header>
+  <div class="stats"><div><span>基础攻击力</span><b>741</b></div><div><span>攻击力</span><b>16.5%</b></div></div>
+  <section class="block"><h2><span class="num">01</span> 武器效果</h2><p class="effect-name">破浪的雷响</p><p class="effect">装备者的攻击力提升16%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升20%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升16%，且队伍中当前场上角色造成的星超导反应伤害进一步提升20%。装备者处于队伍后台时，依然能触发上述效果。</p></section>
+  <section class="block"><h2><span class="num">02</span> 精炼数值</h2><div class="refine"><table class="refine-desc"><caption class="sr-only">春潮 精炼数值 R1 至 R5</caption><thead><tr><th scope="col">精炼</th><th scope="col">效果</th></tr></thead><tbody><tr><th scope="row">R1</th><td>装备者的攻击力提升16%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升20%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升16%，且队伍中当前场上角色造成的星超导反应伤害进一步提升20%。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R2</th><td>装备者的攻击力提升20%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升25%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升20%，且队伍中当前场上角色造成的星超导反应伤害进一步提升25%。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R3</th><td>装备者的攻击力提升24%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升30%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升24%，且队伍中当前场上角色造成的星超导反应伤害进一步提升30%。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R4</th><td>装备者的攻击力提升28%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升35%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升28%，且队伍中当前场上角色造成的星超导反应伤害进一步提升35%。装备者处于队伍后台时，依然能触发上述效果。</td></tr><tr><th scope="row">R5</th><td>装备者的攻击力提升32%。装备者元素类型为雷元素的攻击命中敌人时，将获得「侍者的律准」，持续15秒：队伍中当前场上角色造成的星超导反应伤害提升40%。效果持续期间，装备者触发星超导反应或视为造成星超导反应伤害的攻击命中敌人时，上述效果将获得强化：装备者的攻击力进一步提升32%，且队伍中当前场上角色造成的星超导反应伤害进一步提升40%。装备者处于队伍后台时，依然能触发上述效果。</td></tr></tbody></table></div></section>
+</div>
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('gi-theme');
+      document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+    } catch (e) {
+      document.documentElement.dataset.theme = 'light';
+    }
+  })();
+</script>
+</body>
+</html>
